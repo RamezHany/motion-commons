@@ -5,7 +5,7 @@
   <path d="M0 0H1280M0 320H1280" stroke="#f2efe9" stroke-opacity="0.14" stroke-width="1"/>
   <line x1="44" y1="74" x2="1236" y2="74" stroke="#f2efe9" stroke-opacity="0.16"/>
   <text x="44" y="52" fill="#a29f98" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="3">MOTION COMMONS / LIBRARY</text>
-  <text x="1236" y="52" text-anchor="end" fill="#a29f98" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="3">V0.1.0 — NEXT.JS</text>
+  <text x="1236" y="52" text-anchor="end" fill="#a29f98" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" letter-spacing="3">V0.1.2 — NEXT.JS</text>
   <text x="40" y="214" fill="#f2efe9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="152" font-weight="800" letter-spacing="-9">MOTION</text>
   <text x="44" y="282" fill="none" stroke="#f2efe9" stroke-width="1.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-3">THAT EARNS ATTENTION.</text>
   <rect x="1056" y="104" width="152" height="152" fill="#ff4b1f"/>
