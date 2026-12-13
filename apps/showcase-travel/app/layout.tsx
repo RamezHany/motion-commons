@@ -27,6 +27,21 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ramezhany.github.io/motion-commons/"),
+  alternates: { canonical: "https://ramezhany.github.io/motion-commons/showcase/travel/" },
+  openGraph: {
+    type: "website",
+    siteName: "Motion Commons",
+    url: "https://ramezhany.github.io/motion-commons/showcase/travel/",
+    images: [{ url: "https://ramezhany.github.io/motion-commons/social-preview.png", width: 1200, height: 630, alt: "Motion Commons showcase" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RamezHany",
+    creator: "@RamezHany",
+    images: ["https://ramezhany.github.io/motion-commons/social-preview.png"],
+  },
+
   title: "NORTH / SOUTH — Twelve trips, eight seats",
   description:
     "NORTH / SOUTH runs twelve small-group trips a year with no more than eight people. Routes, dates, and group sizes for 2026 are published in full.",

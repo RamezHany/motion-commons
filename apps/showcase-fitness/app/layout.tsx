@@ -27,6 +27,21 @@ const mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ramezhany.github.io/motion-commons/"),
+  alternates: { canonical: "https://ramezhany.github.io/motion-commons/showcase/fitness/" },
+  openGraph: {
+    type: "website",
+    siteName: "Motion Commons",
+    url: "https://ramezhany.github.io/motion-commons/showcase/fitness/",
+    images: [{ url: "https://ramezhany.github.io/motion-commons/social-preview.png", width: 1200, height: 630, alt: "Motion Commons showcase" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RamezHany",
+    creator: "@RamezHany",
+    images: ["https://ramezhany.github.io/motion-commons/social-preview.png"],
+  },
+
   title: "REP / 01 — Forty-five minutes, every rep",
   description:
     "REP / 01 is a training gym in Brooklyn: 45-minute sessions, eight stations, six coaches on the floor, and doors open at 07:00. No machines, no mirrors, no filler.",

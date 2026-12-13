@@ -4,7 +4,11 @@
 
 # Motion Commons
 
-Our own animation library and showcase sites, built from techniques observed on community sites such as Higgsfield and other work we studied. No code, images, or assets are copied wholesale.
+Motion Commons is a set of scroll-native motion primitives for Next.js — hooks and components for reveals, scrubbing, pinning and frame-accurate media, built for developers who want cinematic brand-site motion without a runtime animation library.
+
+It is free and MIT-licensed, written from scratch, and demonstrated across 56 showcase apps. Our techniques were observed on community sites such as Higgsfield and other work we studied; no code, images, or assets are copied wholesale.
+
+**Author:** [Ramez Hany](https://ramez-hany.com) · [GitHub](https://github.com/RamezHany) · [LinkedIn](https://www.linkedin.com/in/rramez-hany)
 
 ## Attribution
 
@@ -181,6 +185,30 @@ Every showcase is a Next.js app in this workspace so each one imports the librar
 | `@motion-commons/showcase-logistics` | Logistics company | `npm run dev -w @motion-commons/showcase-logistics` |
 
 Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
+
+## FAQ
+
+**What is Motion Commons?**
+Motion Commons is a set of scroll-native motion primitives for Next.js — hooks and components for reveals, scrubbing, pinning and frame-accurate media, built for developers who want cinematic brand-site motion without a runtime animation library.
+
+**How do I add it to a Next.js app?**
+Install `@motion-commons/motion`, import its stylesheet once in your root layout, then use any primitive as a client component. The [live documentation](https://ramezhany.github.io/motion-commons/docs/) has the full setup.
+
+**How do I scroll-scrub a scene?**
+Wrap content in `ScrollScrub` and use the progress value passed to your render function, or read the `--hf-progress` CSS variable in your stylesheet.
+
+**How does it handle reduced motion?**
+Every primitive exposes a stable static pose under `prefers-reduced-motion`. Content stays visible and in document order; effects are not simply switched off.
+
+**Do I need another animation library?**
+No. The engine is IntersectionObserver, requestAnimationFrame and CSS. There is no runtime animation dependency.
+
+## How it compares
+
+| Tool | Strength | Where Motion Commons differs |
+| --- | --- | --- |
+| GSAP | A mature general-purpose animation engine with a large plugin ecosystem. | Motion Commons is a small set of scroll-specific primitives with no runtime engine; it is not a replacement for timeline authoring. |
+| Framer Motion | Excellent component-level gesture and layout animation for React interfaces. | Motion Commons focuses on scroll-linked scenes, pinning and frame-accurate media rather than UI transitions. |
 
 ## Workflow
 

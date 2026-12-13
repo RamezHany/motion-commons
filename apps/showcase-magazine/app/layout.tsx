@@ -27,6 +27,21 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ramezhany.github.io/motion-commons/"),
+  alternates: { canonical: "https://ramezhany.github.io/motion-commons/showcase/magazine/" },
+  openGraph: {
+    type: "website",
+    siteName: "Motion Commons",
+    url: "https://ramezhany.github.io/motion-commons/showcase/magazine/",
+    images: [{ url: "https://ramezhany.github.io/motion-commons/social-preview.png", width: 1200, height: 630, alt: "Motion Commons showcase" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RamezHany",
+    creator: "@RamezHany",
+    images: ["https://ramezhany.github.io/motion-commons/social-preview.png"],
+  },
+
   title: "SECTION — Architecture, Read in Section",
   description:
     "SECTION is an independent architecture magazine: six issues a year, 180 pages each, in print and digital, reported by four correspondents.",

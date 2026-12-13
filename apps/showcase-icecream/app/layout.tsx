@@ -26,6 +26,21 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ramezhany.github.io/motion-commons/"),
+  alternates: { canonical: "https://ramezhany.github.io/motion-commons/showcase/icecream/" },
+  openGraph: {
+    type: "website",
+    siteName: "Motion Commons",
+    url: "https://ramezhany.github.io/motion-commons/showcase/icecream/",
+    images: [{ url: "https://ramezhany.github.io/motion-commons/social-preview.png", width: 1200, height: 630, alt: "Motion Commons showcase" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RamezHany",
+    creator: "@RamezHany",
+    images: ["https://ramezhany.github.io/motion-commons/social-preview.png"],
+  },
+
   title: "COLD / 5 — Five flavours, churned twice daily",
   description:
     "COLD / 5 churns five flavours at four per cent butterfat. Made twice a day, sold from three neighbourhood shops.",

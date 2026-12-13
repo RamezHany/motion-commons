@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import { CodeBlock } from "@/components/code-block";
 import { DocsNav } from "@/components/docs-nav";
+import { CANONICAL_DEFINITION, SITE, pageMetadata } from "@/lib/site";
 import {
   FramesDemo,
   ImageDemo,
@@ -24,6 +26,12 @@ const nav = [
   ["video", "VideoScrub"],
   ["frames", "FrameSequence"],
 ] as const;
+
+export const metadata: Metadata = pageMetadata(
+  "Motion Commons documentation — scroll-native motion primitives",
+  "Documentation for Motion Commons: setup, useScrollProgress, useInView, ScrollScrub, PinnedSection and the other scroll-native motion primitives for Next.js.",
+  `${SITE}/docs/`
+);
 
 export default function DocsPage() {
   return (
@@ -431,6 +439,27 @@ const frames = Array.from(
               cost.
             </p>
             <FramesDemo />
+          </section>
+
+          <section className="docs-section" id="faq">
+            <span className="docs-section__index">12 / FAQ</span>
+            <h2>Frequently asked questions</h2>
+            <p className="docs-section__desc">
+              Short answers about what Motion Commons is and how to use it. The
+              same answers are published on the <a href={`${SITE}/`}>homepage</a>.
+            </p>
+            <dl className="docs-section__meta">
+              <dt>What is Motion Commons?</dt>
+              <dd>{CANONICAL_DEFINITION}</dd>
+              <dt>How do I add it to a Next.js app?</dt>
+              <dd>Install <code>@motion-commons/motion</code>, import its stylesheet once in your root layout, then use any primitive as a client component.</dd>
+              <dt>How do I scroll-scrub a scene?</dt>
+              <dd>Wrap content in <code>ScrollScrub</code> and use the progress value passed to your render function, or read <code>--hf-progress</code> in CSS.</dd>
+              <dt>How does it handle reduced motion?</dt>
+              <dd>Every primitive exposes a stable static pose under <code>prefers-reduced-motion</code>. Content stays visible and in document order.</dd>
+              <dt>Do I need another animation library?</dt>
+              <dd>No. The engine is IntersectionObserver, requestAnimationFrame and CSS; there is no runtime animation dependency.</dd>
+            </dl>
           </section>
         </div>
       </div>
