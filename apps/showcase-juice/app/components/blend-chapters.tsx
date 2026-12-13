@@ -56,16 +56,17 @@ export function BlendChapters() {
               <div className="chapters__top">
                 <span className="eyebrow">03 / Three blends</span>
                 <h2 id="chapters-heading">PICK YOUR PRESS.</h2>
-                <nav className="chapters__rail" aria-label="Blends">
+                <ol className="chapters__rail" aria-label="Blends">
                   {blends.map((blend, index) => (
-                    <span
+                    <li
                       className={index === active ? "is-active" : undefined}
+                      aria-current={index === active ? "step" : undefined}
                       key={blend.number}
                     >
                       {blend.number} {blend.name}
-                    </span>
+                    </li>
                   ))}
-                </nav>
+                </ol>
               </div>
 
               <div className="chapters__panels">

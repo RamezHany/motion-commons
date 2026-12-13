@@ -94,6 +94,7 @@ export function ProcessChapters() {
                   className="process__rail-item"
                   key={chapter.number}
                   data-active={index === active ? "true" : "false"}
+                  aria-current={index === active ? "step" : undefined}
                 >
                   <span className="process__rail-index">{chapter.number}</span>
                   {chapter.name}

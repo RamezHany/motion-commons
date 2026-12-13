@@ -243,6 +243,7 @@ export function Chapters() {
                     {CHAPTERS.map((chapter, index) => (
                       <li
                         className={index === active ? "is-active" : undefined}
+                        aria-current={index === active ? "step" : undefined}
                         key={chapter.id}
                       >
                         <span className="chapters__num">{chapter.id}</span>

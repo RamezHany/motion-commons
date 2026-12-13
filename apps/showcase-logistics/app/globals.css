@@ -4,7 +4,7 @@
   --muted: #5c5c5c;
   --rule: #d2d2d2;
   --grid: #e2e2e2;
-  --accent: #f04a00;
+  --accent: #d44100;
 
   --display: var(--font-display), "Arial Narrow", sans-serif;
   --sans: var(--font-text), "Segoe UI", Arial, sans-serif;

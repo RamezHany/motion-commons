@@ -108,6 +108,7 @@ export function TextReveal({
       ref={ref}
       className={["hf-text", `hf-text--${mode}`, className].filter(Boolean).join(" ")}
       data-state={mode === "scroll" || inView ? "visible" : "hidden"}
+      inert={mode !== "scroll" && !inView ? true : undefined}
       style={style}
     >
       <span aria-hidden="true">{content}</span>

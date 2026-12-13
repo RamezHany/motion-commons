@@ -275,7 +275,7 @@ export function TextDemo() {
     >
       <div className="demo-compare" key={key}>
         <div className="demo-compare__pane" data-state="before">
-          <span className="demo-headline demo-headline--ghost">MAKE THE SCROLL COUNT</span>
+          <span className="demo-headline demo-headline--ghost" aria-hidden="true">MAKE THE SCROLL COUNT</span>
           <span className="demo__caption">BEFORE · unstaged</span>
         </div>
         <div className="demo-compare__pane" data-state="after">

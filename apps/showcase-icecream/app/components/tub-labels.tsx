@@ -64,7 +64,7 @@ const labelType: CSSProperties = {
 export function TubLabels() {
   return (
     <div className="tubs" aria-label="Five flavour tubs">
-      <div className="tubs__grid">
+      <div className="tubs__grid" role="region" aria-label="Flavour tubs" tabIndex={0}>
         {tubs.map((tub, index) => (
           <Reveal
             as="article"

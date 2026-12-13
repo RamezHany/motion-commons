@@ -92,6 +92,7 @@ export function Rooms() {
                   <div
                     key={scene.number}
                     className="rooms__scene"
+                    aria-hidden={index !== active}
                     style={swapStyle(index === active)}
                   >
                     <RoomArt
