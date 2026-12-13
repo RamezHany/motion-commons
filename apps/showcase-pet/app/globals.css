@@ -1151,8 +1151,8 @@ svg {
   }
 }
 
-/* r4 pet */
-.walk__map, .walk__stage, .chapters__scene {
+
+.walk__map, .walk__stage {
   overflow: visible;
 }
 .walk__map-svg {
@@ -1164,12 +1164,12 @@ svg {
   min-height: min(70vh, 640px);
   padding: clamp(2rem, 6vh, 4rem) 0;
 }
-.plates, .collection {
+.plates {
   padding-bottom: clamp(5rem, 10vh, 8rem);
   overflow: visible;
 }
 .plate.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

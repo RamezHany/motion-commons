@@ -938,7 +938,7 @@ a {
   }
 
   .ring-study__layer {
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 1;
+    transform: none;
   }
 }

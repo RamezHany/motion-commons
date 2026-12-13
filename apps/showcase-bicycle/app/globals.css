@@ -352,7 +352,7 @@ svg {
 }
 
 .bike-svg__chain {
-  stroke: var(--muted) !important;
+  stroke: var(--muted);
 }
 
 .bike-svg__crank-center {
@@ -1356,7 +1356,7 @@ svg {
   }
 }
 
-/* r4 bicycle gap */
+
 .story {
   padding-bottom: clamp(5rem, 12vh, 9rem);
 }
@@ -1364,13 +1364,13 @@ svg {
   padding-bottom: clamp(3rem, 8vh, 6rem);
 }
 .scene:not(.is-active) {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 
-/* r4 bicycle handoff */
+
 .wheel-scrub, .scrub {
   padding-bottom: clamp(2rem, 6vh, 4rem);
 }
@@ -1380,5 +1380,5 @@ svg {
 .chapters__copy-swap {
   min-height: 12rem;
 }
-.story__ghost span { display: none !important; }
+.story__ghost span { display: none; }
 

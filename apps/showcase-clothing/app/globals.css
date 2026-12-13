@@ -760,6 +760,6 @@ a {
 
   .process__figure {
     transition: none;
-    transform: none !important;
+    transform: none;
   }
 }

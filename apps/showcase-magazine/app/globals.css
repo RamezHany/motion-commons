@@ -856,7 +856,7 @@ h3 {
   }
 
   .spread__columns {
-    gap: 2vw !important;
+    gap: 2vw;
   }
 
   .spread__column {
@@ -948,18 +948,18 @@ h3 {
     inset: 0;
     padding: 0;
     border: 0;
-    transform: none !important;
+    transform: none;
   }
 
   .spread__column[data-active="false"] {
-    opacity: 0 !important;
-    pointer-events: none !important;
+    opacity: 0;
+    pointer-events: none;
     visibility: hidden;
   }
 
   .spread__column[data-active="true"] {
-    opacity: 1 !important;
-    pointer-events: auto !important;
+    opacity: 1;
+    pointer-events: auto;
     visibility: visible;
   }
 
@@ -1000,7 +1000,7 @@ h3 {
   }
 }
 
-/* r4 magazine hero */
+
 .hero__title {
   overflow-wrap: anywhere;
   max-width: 100%;
@@ -1012,7 +1012,7 @@ h3 {
   padding-left: clamp(0rem, 8vw, 18vw);
 }
 .m-label, .spread__label, .plan-label, text.m-label {
-  font-size: max(11px, 0.6875rem) !important;
+  font-size: max(11px, 0.6875rem);
 }
 @media (max-width: 700px) {
   .hero__title {

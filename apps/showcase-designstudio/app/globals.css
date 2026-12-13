@@ -414,7 +414,7 @@ h3 {
 
 .specimen__weight.is-live {
   border-color: var(--accent);
-  background: rgba(232, 90, 58, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--sheet);
 }
 
@@ -504,7 +504,7 @@ h3 {
 
 .intro__title .hf-text__unit {
   color: var(--ink);
-  filter: none !important;
+  filter: none;
 }
 
 .intro p {
@@ -677,7 +677,7 @@ h3 {
 }
 
 .process__cell--chip[data-tone="accent"] {
-  background: rgba(232, 90, 58, 0.18);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
   border-color: var(--accent);
 }
 
@@ -837,7 +837,7 @@ h3 {
 }
 
 .case__window.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

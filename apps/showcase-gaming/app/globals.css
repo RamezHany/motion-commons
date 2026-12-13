@@ -985,7 +985,7 @@ figure {
   }
 
   .worlds__rail span {
-    width: 100% !important;
+    width: 100%;
   }
 
   .map__scroll {
@@ -1012,8 +1012,8 @@ figure {
   }
 
   .map__cell {
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 1;
+    transform: none;
   }
 
   .map__scan {
@@ -1021,18 +1021,18 @@ figure {
   }
 
   .map__bar span {
-    width: 100% !important;
+    width: 100%;
   }
 }
 
 
-/* r4 gaming handoff */
+
 .worlds, .levels {
   padding-bottom: clamp(3rem, 8vh, 6rem);
 }
 .close {
   padding-top: clamp(4rem, 9vh, 7rem);
 }
-.story__ghost { display: none !important; }
+.story__ghost { display: none; }
 .roster svg { width: 100%; height: auto; }
 

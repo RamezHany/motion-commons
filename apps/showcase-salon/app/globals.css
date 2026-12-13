@@ -1271,7 +1271,7 @@ ul {
   }
 }
 
-/* r2-salon-ir */
+
 .plate__reveal {
   position: relative;
   overflow: hidden;
@@ -1302,7 +1302,7 @@ ul {
 }
 
 
-/* r4 salon */
+
 .work__compose {
   display: grid;
   gap: clamp(1.5rem, 4vh, 3rem);
@@ -1330,7 +1330,7 @@ ul {
   overflow: hidden;
 }
 .plate__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

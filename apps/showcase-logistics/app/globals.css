@@ -1347,7 +1347,7 @@ h2 {
 }
 
 
-/* r4 logistics plates */
+
 .manifests {
   padding-bottom: clamp(5rem, 10vh, 8rem);
   overflow: visible;
@@ -1362,7 +1362,7 @@ article.document {
   overflow: hidden;
 }
 .document__visual.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

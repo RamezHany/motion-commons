@@ -1256,7 +1256,7 @@ li {
   }
 }
 
-/* r4 apply stamp lane */
+
 .apply__aside {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1285,7 +1285,7 @@ li {
   }
 }
 
-/* r4 university plates */
+
 .sheet {
   position: relative;
   display: flex;
@@ -1294,7 +1294,7 @@ li {
   overflow: hidden;
 }
 .sheet__window.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

@@ -1282,7 +1282,7 @@ a {
 }
 
 
-/* r4 plant plates */
+
 .story {
   padding-bottom: clamp(5rem, 10vh, 8rem);
   overflow: visible;
@@ -1296,7 +1296,7 @@ article.plate {
   overflow: hidden;
 }
 .plate__window.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

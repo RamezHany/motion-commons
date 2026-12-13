@@ -275,9 +275,9 @@ svg {
 }
 
 .cam__dial-inner {
-  fill: none !important;
-  stroke: var(--rule) !important;
-  stroke-width: 2 !important;
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
 }
 
 .cam__dial line {
@@ -1391,7 +1391,7 @@ svg {
   }
 }
 
-/* r6 camera — iris and stop-scale in separate lanes; blades never cover labels. */
+
 .aperture {
   overflow: clip;
 }
@@ -1484,10 +1484,10 @@ svg {
 }
 
 .chapters__assembly, .cutaway__shell {
-  opacity: 1 !important;
+  opacity: 1;
   transform: none;
 }
 .chapters__scene[data-chapter] .cutaway__shell {
   transform-origin: center;
 }
-.plates__ghost { display: none !important; }
+.plates__ghost { display: none; }
