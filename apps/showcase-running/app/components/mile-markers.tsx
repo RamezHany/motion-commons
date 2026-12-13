@@ -1,6 +1,7 @@
 "use client";
 
 import { PinnedSection } from "@motion-commons/motion";
+import type { CSSProperties } from "react";
 
 const markers = [
   {
@@ -88,8 +89,8 @@ export function MileMarkers() {
                     ))}
 
                     <div
-                      className="miles__flag"
-                      className="hf-cursor-y" style={{ "--hf-cursor": (8 + progress * 68) / 100 } as CSSProperties}
+                      className="miles__flag hf-cursor-y"
+                      style={{ "--hf-cursor": (8 + progress * 68) / 100 } as CSSProperties}
                     >
                       <span />
                     </div>

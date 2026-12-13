@@ -87,8 +87,8 @@ export function TemperCurve() {
                     <span className="temper__shape" style={{ clipPath: curveShape }} />
                   </div>
                   <span
-                    className="temper__cursor"
-                    className="temper__needle hf-cursor-x" style={{ "--hf-cursor": progress } as CSSProperties}
+                    className="temper__cursor temper__needle hf-cursor-x"
+                    style={{ "--hf-cursor": progress } as CSSProperties}
                     aria-hidden="true"
                   />
                   <span

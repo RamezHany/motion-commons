@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollScrub } from "@motion-commons/motion";
+import type { CSSProperties } from "react";
 
 /**
  * Set-time grid for the three stages — not a generic equaliser.
@@ -87,8 +88,8 @@ export function HeroEqualizer() {
                       </span>
                     ))}
                     <span
-                      className="equalizer__playhead"
-                      className="hf-cursor-x" style={{ "--hf-cursor": progress } as CSSProperties}
+                      className="equalizer__playhead hf-cursor-x"
+                      style={{ "--hf-cursor": progress } as CSSProperties}
                     />
                   </div>
                 </div>
