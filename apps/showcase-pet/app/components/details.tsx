@@ -62,9 +62,9 @@ export function Details() {
         <Reveal className="closing">
           <p className="closing__eyebrow">The 2026 line is open for orders</p>
           <h2 className="closing__title">Three collections. One good dog.</h2>
-          <a className="cta cta--large" href="mailto:studio@paw-03.example">
+          <span className="cta cta--large" role="link" aria-disabled="true" data-demo-cta>
             Request the catalogue <span aria-hidden="true">→</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </Reveal>
       </div>
     </section>

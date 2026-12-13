@@ -1,4 +1,4 @@
-# NORTH / SOUTH — showcase
+# NORTH / SOUTH
 
 A Next.js 16 App Router showcase for NORTH / SOUTH, a small-group travel agency.
 

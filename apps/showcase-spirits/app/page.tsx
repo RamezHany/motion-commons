@@ -151,9 +151,9 @@ export default function Page() {
               gone, the number is retired — the next expression comes from a different
               cask and a different cut.
             </p>
-            <a className="button button--accent" href="mailto:distillery@distil03.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Request a bottle <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

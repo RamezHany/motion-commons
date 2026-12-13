@@ -138,9 +138,9 @@ export default function Page() {
               Two hundred flacons, numbered by hand. When the run is gone, the formula is
               retired — there is no second pressing of 07.
             </p>
-            <a className="button button--accent" href="mailto:atelier@noir-07.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Request an allocation <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

@@ -22,7 +22,7 @@ const STAGES: { name: string; blocks: Block[] }[] = [
     name: "MAIN",
     blocks: [
       { start: 5, span: 2, label: "AURAL STATE", tone: "vermilion" },
-      { start: 7, span: 2, label: "LOW ORBIT", tone: "cobalt" },
+      { start: 8, span: 2, label: "LOW ORBIT", tone: "cobalt" },
     ],
   },
   {

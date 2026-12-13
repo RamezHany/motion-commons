@@ -42,8 +42,8 @@ function elapsed(progress: number): string {
 }
 
 function phase(progress: number): string {
-  if (progress >= 0.7) return "03 / BASE — DRY DOWN";
-  if (progress >= 0.36) return "02 / HEART — BLOOM";
+  if (progress >= 0.3315) return "03 / BASE — DRY DOWN";
+  if (progress >= 0.0139) return "02 / HEART — BLOOM";
   return "01 / TOP — OPENING";
 }
 
@@ -154,7 +154,7 @@ function PyramidPin() {
     >
       {(progress, reduced) => {
         const p = clamp(progress);
-        const active = p >= 0.7 ? 2 : p >= 0.36 ? 1 : 0;
+        const active = p >= 0.3315 ? 2 : p >= 0.0139 ? 1 : 0;
 
         return (
           <div className="pyramid__inner">

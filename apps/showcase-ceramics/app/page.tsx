@@ -132,9 +132,9 @@ export default function Page() {
               A firing holds about forty pieces. When the kiln opens we number every base,
               check every foot, and write the list of what made it through.
             </p>
-            <a className="button button--accent" href="mailto:studio@clay-09.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Ask for the firing list <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

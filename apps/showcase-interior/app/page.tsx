@@ -106,20 +106,20 @@ export default function Page() {
           <br />
           left in 2026.
         </h2>
-        <a className="button button--light" href="mailto:studio@room07.example">
+        <span className="button button--light" role="link" aria-disabled="true" data-demo-cta>
           Request the 2026 portfolio <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
       </section>
 
       <footer className="footer">
         <span>ROOM / 07 — Interior studio, Copenhagen</span>
         <span className="footer__credit">
           Original plane studies —{" "}
-          <a href="https://ramezhany.github.io/motion-commons/">
+          <a href="https://RamezHany.github.io/motion-commons/">
             Motion Commons index
           </a>{" "}
-          · <a href="https://github.com/ramezhany/motion-commons">GitHub</a>{" "}
-          · <a href="https://github.com/sponsors/ramezhany">Sponsor</a>
+          · <a href="https://github.com/RamezHany/motion-commons">GitHub</a>{" "}
+          · <a href="https://github.com/sponsors/RamezHany">Sponsor</a>
         </span>
       </footer>
     </main>

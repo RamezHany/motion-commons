@@ -232,9 +232,9 @@ export default function Page() {
               Book a named stylist or take your chances on Saturday. Either way the chair
               is yours for forty-five minutes, and the cut is finished before you pay.
             </p>
-            <a className="button" href="mailto:chair@cut11.example">
+            <span className="button" role="link" aria-disabled="true" data-demo-cta>
               Request an appointment <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

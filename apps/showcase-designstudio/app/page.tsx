@@ -166,9 +166,9 @@ export default function Page() {
         <span className="eyebrow">05 / NEXT ENGAGEMENT</span>
         <h2>Got a system that needs to hold?</h2>
         <p>Booking two projects for Q2 2027. Send the problem, not a brief.</p>
-        <a className="button button--solid" href="mailto:studio@grid08.example">
+        <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
           WRITE TO THE STUDIO <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
       </section>
 
       <footer className="footer">

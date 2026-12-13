@@ -16,10 +16,10 @@ const bays = [
   {
     key: "LAPTOP",
     no: "02",
-    volume: "18 L",
+    volume: "4 L",
     title: "The sleeve floats.",
     detail:
-      "An 18-litre padded sleeve hangs 18 mm above the base. Set the pack down hard and the laptop never touches the floor. The zip stops short of the corners.",
+      "A 4-litre padded sleeve hangs 18 mm above the base. Set the pack down hard and the laptop never touches the floor. The zip stops short of the corners.",
     facts: ["16-inch fit", "18 mm suspended base", "Dual-side access"],
   },
   {

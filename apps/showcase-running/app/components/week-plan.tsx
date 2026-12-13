@@ -3,7 +3,7 @@ import { Reveal } from "@motion-commons/motion";
 const blocks = [
   { name: "BASE", weeks: "01 — 03", note: "Build the habit. Same clock, same gate." },
   { name: "HILLS", weeks: "04 — 06", note: "Short climbs on the canal embankment." },
-  { name: "THRESHOLD", weeks: "07 — 09", note: "Tempo group holds 05:20 per kilometre." },
+  { name: "THRESHOLD", weeks: "07 — 09", note: "Tempo group holds 04:45 per kilometre." },
   { name: "TAPER", weeks: "10 — 12", note: "Back off, then start the plan again." },
 ] as const;
 

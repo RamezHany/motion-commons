@@ -234,3 +234,16 @@
     transform: none !important;
   }
 }
+
+/* #626: non-deliverable demo CTAs are visibly disabled, not fake links. */
+[data-demo-cta] {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+.demo-note {
+  display: block;
+  margin-top: 0.35rem;
+  font: 500 0.72rem var(--font-mono, monospace);
+  letter-spacing: 0.04em;
+  color: var(--muted, #a29f98);
+}

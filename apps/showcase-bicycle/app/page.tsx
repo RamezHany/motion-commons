@@ -80,9 +80,9 @@ export default function Page() {
           </div>
         </div>
 
-        <a className="cta cta--end" href="mailto:build@spoke-bikes.example">
+        <span className="cta cta--end" role="link" aria-disabled="true" data-demo-cta>
           Request a build slot — from 2,490 EUR <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
 
         <footer className="foot">
           <span>SPOKE — Series 01</span>

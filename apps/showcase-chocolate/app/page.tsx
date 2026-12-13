@@ -125,9 +125,9 @@ export default function Page() {
             Write for the current lot number and tasting note. We will tell you what came
             out of the mould this week and how many bars are left in it.
           </p>
-          <a className="button button--solid" href="mailto:hello@cacao70.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Ask for the current batch <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

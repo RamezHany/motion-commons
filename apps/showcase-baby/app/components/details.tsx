@@ -59,9 +59,9 @@ export function Details() {
         <Reveal className="closing">
           <p className="closing__eyebrow">The 01 system, in three stages</p>
           <h2 className="closing__title">The first size is free to outgrow.</h2>
-          <a className="cta cta--large" href="mailto:studio@small-01.example">
+          <span className="cta cta--large" role="link" aria-disabled="true" data-demo-cta>
             Request a fabric swatch <span aria-hidden="true">→</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </Reveal>
       </div>
     </section>

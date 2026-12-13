@@ -154,9 +154,9 @@ export default function Page() {
 
       <section className="endcap" id="enquire">
         <h2>Go with eight,<br />not eighty.</h2>
-        <a className="button button--solid" href="mailto:hello@northsouth.example">
+        <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
           Request the 2026 calendar <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
       </section>
 
       <footer className="footer">

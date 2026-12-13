@@ -74,9 +74,9 @@ export default function Page() {
           </div>
         </div>
 
-        <a className="cta cta--end" href="mailto:allocation@volt-01.example">
+        <span className="cta cta--end" role="link" aria-disabled="true" data-demo-cta>
           Reserve build slot — from 68,000 EUR <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
 
         <footer className="foot">
           <span>VOLT / 01 — Series 01</span>

@@ -74,9 +74,9 @@ export default function Page() {
           </div>
         </div>
 
-        <a className="cta cta--end" href="mailto:studio@lens35.example">
+        <span className="cta cta--end" role="link" aria-disabled="true" data-demo-cta>
           Reserve a body — 2,450 EUR <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
 
         <footer className="foot">
           <span>LENS / 35 — Object 35</span>

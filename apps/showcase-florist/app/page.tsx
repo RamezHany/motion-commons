@@ -142,9 +142,9 @@ export default function Page() {
             Call or write before 11:00 with the address and the room. We will tell you
             what is cut and what we can do with it.
           </p>
-          <a className="button button--solid" href="mailto:stems@stem05.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Order before 11:00 <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

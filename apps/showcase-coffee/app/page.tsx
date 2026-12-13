@@ -222,9 +222,9 @@ export default function Page() {
 
         <div className="endcap">
           <h2>Want the next roast before it sells out?</h2>
-          <a className="button button--solid" href="mailto:beans@slowburn.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Join the roast list <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">
