@@ -55,10 +55,11 @@ export function FrameSequence({
   const key = frames.join("|");
 
   useEffect(() => {
+    // #621: keep URLs on the element but load frames on demand from draw().
     const images = frames.map((src) => {
       const image = new Image();
       image.decoding = "async";
-      image.src = src;
+      image.dataset.src = src;
       return image;
     });
     imagesRef.current = images;
@@ -78,8 +79,28 @@ export function FrameSequence({
     const context = canvas.getContext("2d");
     if (!context) return;
 
+    // Capture the exact array so cleanup removes listeners from these images,
+    // not from the empty array left by the preload effect's cleanup.
+    const images = imagesRef.current;
+    let ratioSet = false;
+
+    function ensure(index: number) {
+      images.forEach((image, i) => {
+        const src = image.dataset.src;
+        if (!src) return;
+        if (Math.abs(i - index) <= 2) {
+          if (image.getAttribute("src") !== src) {
+            image.addEventListener("load", draw);
+            image.src = src;
+          }
+        } else if (image.getAttribute("src")) {
+          image.removeEventListener("load", draw);
+          image.removeAttribute("src");
+        }
+      });
+    }
+
     const draw = () => {
-      const images = imagesRef.current;
       if (!images.length) return;
       const position = reducedRef.current ? 0 : progressRef.current;
       const index = clamp(
@@ -87,8 +108,14 @@ export function FrameSequence({
         0,
         images.length - 1,
       );
+      ensure(index);
       const image = images[index];
       if (!image?.complete || !image.naturalWidth) return;
+      if (!ratioSet) {
+        ratioSet = true;
+        container.style.aspectRatio = `${image.naturalWidth} / ${image.naturalHeight}`;
+        resize();
+      }
 
       const scale = Math.max(
         canvas.width / image.naturalWidth,
@@ -116,14 +143,13 @@ export function FrameSequence({
     };
 
     resize();
-    imagesRef.current.forEach((image) => image.addEventListener("load", draw));
     const observer =
       typeof ResizeObserver !== "undefined" ? new ResizeObserver(resize) : null;
     observer?.observe(container);
 
     return () => {
       observer?.disconnect();
-      imagesRef.current.forEach((image) => image.removeEventListener("load", draw));
+      images.forEach((image) => image.removeEventListener("load", draw));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);

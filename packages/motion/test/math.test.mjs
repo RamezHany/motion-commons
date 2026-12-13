@@ -16,6 +16,11 @@ test("clamp keeps values inside the output range", () => {
   assert.equal(clamp(5, 2, 4), 4);
 });
 
+test("clamp defines NaN instead of propagating it (#632)", () => {
+  assert.ok(Number.isFinite(clamp(NaN)));
+  assert.equal(clamp(NaN, 2, 4), 2);
+});
+
 test("lerp interpolates both directions", () => {
   assert.equal(lerp(10, 20, 0.25), 12.5);
   assert.equal(lerp(20, 10, 1), 10);

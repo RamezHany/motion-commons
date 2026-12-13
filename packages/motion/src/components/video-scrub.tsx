@@ -14,6 +14,10 @@ export interface VideoScrubProps {
   src: string;
   /** Still shown before the video can seek, and always under reduced motion. */
   poster?: string;
+  /** Optional text transcript exposed to assistive technology. */
+  transcript?: string;
+  /** Hide the video from assistive technology; use with a transcript or caption track. */
+  ariaHidden?: boolean;
   start?: ScrollAnchor;
   end?: ScrollAnchor;
   className?: string;
@@ -24,6 +28,8 @@ export interface VideoScrubProps {
 export function VideoScrub({
   src,
   poster,
+  transcript,
+  ariaHidden,
   start,
   end,
   className,
@@ -89,9 +95,10 @@ export function VideoScrub({
         poster={poster}
         muted
         playsInline
-        preload="auto"
-        tabIndex={-1}
+        preload={reduced ? "metadata" : "auto"}
+        aria-hidden={ariaHidden || undefined}
       />
+      {transcript ? <p className="hf-sr-only">{transcript}</p> : null}
     </div>
   );
 }

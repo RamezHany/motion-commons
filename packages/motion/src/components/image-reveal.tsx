@@ -57,6 +57,7 @@ export function ImageReveal({
       ref={ref}
       className={["hf-image", className].filter(Boolean).join(" ")}
       data-state={visible ? "visible" : "hidden"}
+      data-scroll={scrollMode ? "true" : undefined}
       style={
         {
           ...style,
