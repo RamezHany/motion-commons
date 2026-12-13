@@ -390,7 +390,7 @@ ul {
 
 @media (max-width: 767px) {
   .bays-desktop {
-    display: none !important;
+    display: none;
   }
 
   .bays-mobile {
@@ -1205,8 +1205,8 @@ ul {
 }
 
 .bays__flow-step .bay__inside {
-  opacity: 1 !important;
-  transform: none !important;
+  opacity: 1;
+  transform: none;
 }
 
 .bays__flow-step .bays__readout {

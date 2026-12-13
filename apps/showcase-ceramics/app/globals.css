@@ -555,7 +555,7 @@ a {
 }
 
 .plate__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

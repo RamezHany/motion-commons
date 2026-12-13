@@ -831,8 +831,8 @@ figure {
 
   .frame {
     transition: none;
-    opacity: 1 !important;
-    transform: none !important;
+    opacity: 1;
+    transform: none;
   }
 
   .frame:nth-child(n + 2) {
@@ -840,14 +840,14 @@ figure {
   }
 
   .series__rail span {
-    width: 100% !important;
+    width: 100%;
   }
 }
 
-/* r4 photography */
-.gallery__ghost { display: none !important; }
+
+.gallery__ghost { display: none; }
 .print-wrap.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;
@@ -860,11 +860,11 @@ figure {
   inset: 0;
 }
 .print__mat {
-  padding: 4% !important;
+  padding: 4%;
 }
 .print-grid > :first-child .print__mat,
 .print-wrap:first-child .print__mat {
-  padding: 2% !important;
+  padding: 2%;
 }
 .print-wrap:first-child {
   aspect-ratio: 4 / 3;

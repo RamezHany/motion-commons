@@ -748,9 +748,9 @@ svg {
 
 .layer:not(.is-active) .layer__detail {
   /* Exclusive copy — inactive details must not stack under the active one. */
-  opacity: 0 !important;
-  visibility: hidden !important;
-  max-height: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+  max-height: 0;
   margin-top: 0;
   pointer-events: none;
 }
@@ -820,7 +820,7 @@ svg {
 
 /* #180 ImageReveal height chain */
 .plate__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;
@@ -1188,7 +1188,7 @@ svg {
   }
 }
 
-/* r4 candle */
+
 .story {
   padding-bottom: clamp(5rem, 12vh, 9rem);
   overflow: visible;
@@ -1203,7 +1203,7 @@ article.plate {
   overflow: hidden;
 }
 .plate__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;
@@ -1217,7 +1217,7 @@ article.plate {
 }
 
 
-/* r4 candle pin exit */
+
 .wax__stage { padding-bottom: 8vh; }
 .story { scroll-margin-top: 3rem; }
 @media (max-width: 700px) {

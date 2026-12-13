@@ -1161,19 +1161,19 @@ dt {
 }
 
 
-/* r4 brewery */
+
 .vessel:not(.is-active) {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 .vessel.is-active {
-  opacity: 1 !important;
-  visibility: visible !important;
+  opacity: 1;
+  visibility: visible;
   transform: scale(1.05);
 }
 .brew__vessels {
-  display: grid !important;
+  display: grid;
   place-items: center;
 }
 .story {
@@ -1181,7 +1181,7 @@ dt {
   overflow: visible;
 }
 .can__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;

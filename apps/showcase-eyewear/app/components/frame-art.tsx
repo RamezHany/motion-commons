@@ -509,22 +509,4 @@ export function TempleTip() {
 /* 08 — Parallax plan drawing                                          */
 /* ------------------------------------------------------------------ */
 
-export function PlanDrawing() {
-  const uid = useId().replace(/:/g, "");
-  return (
-    <svg className="art-svg plan-svg" viewBox="0 0 900 240" aria-hidden="true">
-      <defs>
-        <GridPattern id={`grid-${uid}`} />
-      </defs>
-      <rect width="900" height="240" fill={`url(#grid-${uid})`} opacity="0.6" />
-      <rect className="draw-rim-rect" x="130" y="74" width="220" height="52" rx="26" />
-      <rect className="draw-rim-rect" x="550" y="74" width="220" height="52" rx="26" />
-      <path className="draw-rim" d="M350 84 C390 70 510 70 550 84" />
-      <path className="draw-rim" d="M130 90 C76 94 44 120 44 168" />
-      <path className="draw-rim" d="M770 90 C824 94 856 120 856 168" />
-      <path className="draw-core" d="M134 96 C86 102 56 126 56 166" />
-      <path className="draw-core" d="M766 96 C814 102 844 126 844 166" />
-      <HDim x1={44} x2={856} y={212} label="FRAME / 02 — PLAN" />
-    </svg>
-  );
-}
+

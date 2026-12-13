@@ -995,11 +995,11 @@ ul {
   }
 
   .shoe {
-    transform: none !important;
+    transform: none;
   }
 }
 
-/* r2-sneaker */
+
 .plate-wrap {
   position: relative;
   overflow: hidden;

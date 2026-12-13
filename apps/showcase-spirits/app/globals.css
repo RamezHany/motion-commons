@@ -925,7 +925,7 @@ dt {
 }
 
 .bottle__reveal {
-  position: relative !important;
+  position: relative;
   inset: auto;
   z-index: 1;
   display: block;

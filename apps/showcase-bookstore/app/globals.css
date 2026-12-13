@@ -712,7 +712,7 @@ ul {
 }
 
 .cover-plate__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;
@@ -1180,7 +1180,7 @@ ul {
   .shelf__marker,
   .shelf-walk__panel,
   .button {
-    transition: none !important;
-    animation: none !important;
+    transition: none;
+    animation: none;
   }
 }

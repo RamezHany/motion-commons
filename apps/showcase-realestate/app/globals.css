@@ -817,7 +817,7 @@ h3 {
 }
 
 
-/* r4 realestate plates */
+
 .sheets {
   padding-bottom: clamp(5rem, 10vh, 8rem);
   overflow: visible;
@@ -831,7 +831,7 @@ article.sheet {
   overflow: hidden;
 }
 .sheet__reveal.hf-image {
-  position: relative !important;
+  position: relative;
   inset: auto;
   height: auto;
   width: 100%;
@@ -843,5 +843,5 @@ article.sheet {
   position: absolute;
   inset: 0;
 }
-.sheet__ghost { display: none !important; }
+.sheet__ghost { display: none; }
 

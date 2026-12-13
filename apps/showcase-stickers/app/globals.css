@@ -1009,7 +1009,7 @@ a {
   }
 }
 
-/* r2-stickers */
+
 .sheet__reveal, .plates .hf-image, .sheet-plates .hf-image {
   position: relative;
   overflow: hidden;
@@ -1023,9 +1023,6 @@ a {
   height: 100%;
 }
 @media (max-width: 700px) {
-  .pack__stage, .hf-pin {
-    /* denser scrub so mobile frames stay populated */
-  }
   .sheet-plates, .plates {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -1039,7 +1036,7 @@ a {
   }
 }
 
-/* r2-stickers-ir2 */
+
 .sheet-card__image {
   position: relative;
   display: block;

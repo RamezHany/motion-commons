@@ -43,9 +43,7 @@ export function ShieldSequence() {
           const step = Math.min(2, Math.floor(progress * 3));
           const local = Math.min(1, progress * 3 - step);
           const sceneStyle = {
-            "--spin": `${(progress * 90).toFixed(2)}deg`,
-            "--sweep": `${(progress * 100).toFixed(2)}%`,
-            "--lock-scale": (0.94 + local * 0.06).toFixed(3),
+            "--spin": `${(progress * 90).toFixed(2)}deg`,            "--lock-scale": (0.94 + local * 0.06).toFixed(3),
           } as CSSProperties;
 
           return (
