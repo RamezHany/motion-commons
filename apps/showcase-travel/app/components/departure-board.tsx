@@ -60,7 +60,7 @@ export function DepartureBoard() {
             </ul>
 
             <div className="departures__rail" aria-hidden="true">
-              <span style={{ width: `${p * 100}%` }} />
+              <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
             </div>
 
             <div className="departures__foot">

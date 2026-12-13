@@ -95,7 +95,7 @@ export function Spots() {
             <div className="spots__foot">
               <span className="spots__mark">CURB / 08</span>
               <div className="spots__progress">
-                <i style={{ width: `${progress * 100}%` }} />
+                <i style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
               </div>
               <span>{Math.round(progress * 100)}%</span>
             </div>

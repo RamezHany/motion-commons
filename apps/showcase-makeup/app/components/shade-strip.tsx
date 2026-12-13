@@ -106,7 +106,7 @@ export function ShadeStrip() {
             <div className="spectrum__foot">
               <span>DRAG THE SCROLL / READ THE MARKER</span>
               <span className="spectrum__track">
-                <span style={{ width: `${p * 100}%` }} />
+                <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
               </span>
               <span>{String(Math.round(p * 100)).padStart(3, "0")} / 100</span>
             </div>

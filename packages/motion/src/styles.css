@@ -247,3 +247,7 @@
   letter-spacing: 0.04em;
   color: var(--muted, #a29f98);
 }
+
+/* #620: cursor position is a CSS variable, never an inline layout property. */
+.hf-cursor-x { left: calc(var(--hf-cursor, 0) * 100%); }
+.hf-cursor-y { top: calc(var(--hf-cursor, 0) * 100%); }

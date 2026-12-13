@@ -107,7 +107,7 @@ function TermReadout({
       </div>
 
       <div className="terms__progress" aria-hidden="true">
-        <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
+        <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
       </div>
     </div>
   );

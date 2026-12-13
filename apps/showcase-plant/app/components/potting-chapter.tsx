@@ -111,7 +111,7 @@ export function PottingChapter() {
                   <small>0 — 30 CM / POT DEPTH</small>
                 </div>
                 <span className="potting__progress">
-                  <span style={{ width: `${(p * 100).toFixed(2)}%` }} />
+                  <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                 </span>
               </div>
 

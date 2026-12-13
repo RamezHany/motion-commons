@@ -138,7 +138,7 @@ export function LevelMap() {
                   NODES
                 </span>
                 <div className="map__bar">
-                  <span style={{ width: `${p * 100}%` }} />
+                  <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                 </div>
                 <span className="eyebrow">SECTOR 01 → 03</span>
               </div>

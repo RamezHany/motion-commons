@@ -50,7 +50,7 @@ export function WaxLayers() {
         const waxOn = 0.7 + layerProgress(p, 0) * 0.3;
         const wickOn = 0.7 + layerProgress(p, 1) * 0.3;
         const scentOn = 0.7 + layerProgress(p, 2) * 0.3;
-        const trackStyle = { width: `${p * 100}%` } as CSSProperties;
+        const trackStyle = { transform: `scaleX(${p})`, transformOrigin: "left" } as CSSProperties;
 
         return (
           <div className="layers__inner">

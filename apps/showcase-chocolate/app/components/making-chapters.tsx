@@ -238,7 +238,7 @@ export function MakingChapters() {
                   );
                 })}
                 <span className="making__progress">
-                  <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
+                  <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                 </span>
               </div>
 

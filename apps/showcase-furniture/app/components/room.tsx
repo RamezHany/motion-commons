@@ -273,7 +273,7 @@ export function Room() {
             <div className="room__foot">
               <span>Mortise &amp; tenon — 12 mm — 8° shoulder</span>
               <div className="room__progress">
-                <i style={{ width: `${progress * 100}%` }} />
+                <i style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
               </div>
               <span>{Math.round(progress * 100)}%</span>
             </div>

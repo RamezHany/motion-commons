@@ -55,7 +55,7 @@ export function ShelfWalk() {
         const active = p >= 0.68 ? 2 : p >= 0.34 ? 1 : 0;
 
         const markerStyle: CSSProperties = { left: `${(active + 0.5) * (100 / 3)}%` };
-        const trackStyle: CSSProperties = { width: `${p * 100}%` };
+        const trackStyle: CSSProperties = { transform: `scaleX(${p})`, transformOrigin: "left" };
 
         return (
           <div className="shelf-walk__inner">

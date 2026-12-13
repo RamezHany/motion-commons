@@ -95,7 +95,7 @@ export function IssueSpread() {
                 ))}
               </div>
               <div className="spread__track" aria-hidden="true">
-                <span style={{ width: `${p * 100}%` }} />
+                <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
               </div>
             </div>
 

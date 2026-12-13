@@ -352,7 +352,6 @@ h3 {
   line-height: 0.85;
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  will-change: font-size, letter-spacing, font-weight;
   pointer-events: none;
   text-shadow: 0 0 0 transparent;
 }
@@ -1182,3 +1181,19 @@ h3 {
     transition: none;
   }
 }
+
+/* #620: specimen typography and grid are CSS-driven, not inline per frame. */
+.specimen__glyph {
+  font-size: calc(18vw + (26vw - 18vw) * var(--hf-progress, 0));
+  letter-spacing: calc(-0.07em + 0.05em * var(--hf-progress, 0));
+  font-weight: 700;
+}
+.specimen__stage[data-columns="4"] .specimen__columns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.specimen__stage[data-columns="5"] .specimen__columns { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.specimen__stage[data-columns="6"] .specimen__columns { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.specimen__stage[data-columns="7"] .specimen__columns { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.specimen__stage[data-columns="8"] .specimen__columns { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.specimen__stage[data-columns="9"] .specimen__columns { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.specimen__stage[data-columns="10"] .specimen__columns { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.specimen__stage[data-columns="11"] .specimen__columns { grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.specimen__stage[data-columns="12"] .specimen__columns { grid-template-columns: repeat(12, minmax(0, 1fr)); }

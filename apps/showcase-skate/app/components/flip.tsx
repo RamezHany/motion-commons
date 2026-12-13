@@ -54,7 +54,7 @@ export function Flip() {
               </div>
 
               <div className="flip__bar">
-                <i style={{ width: `${progress * 100}%` }} />
+                <i style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
               </div>
             </div>
           );

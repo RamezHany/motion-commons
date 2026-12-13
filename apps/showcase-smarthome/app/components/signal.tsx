@@ -93,7 +93,7 @@ export function Signal() {
               <div className="signal__foot">
                 <span>{percent}% OF NODES LINKED</span>
                 <div className="signal__rail" aria-hidden="true">
-                  <span style={{ width: `${p * 100}%` }} />
+                  <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                 </div>
               </div>
             </>

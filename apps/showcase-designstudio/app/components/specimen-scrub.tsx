@@ -21,15 +21,12 @@ export function SpecimenScrub() {
         const p = clamp(progress);
         const eased = easeOutCubic(p);
         /* Hero numeral — readable from entry, not a dim empty-panel ghost. */
-        const size = lerp(18, 26, eased);
-        const tracking = lerp(-0.07, -0.02, eased);
         const columns = Math.max(4, Math.round(lerp(4, MAX_COLUMNS, p)));
         const liveCell = Math.min(columns - 1, Math.floor(p * columns));
         const points = Math.round(lerp(96, 384, eased));
-        const activeWeight = Math.min(WEIGHTS.length - 1, Math.floor(eased * WEIGHTS.length));
 
         return (
-          <div className="specimen__stage">
+          <div className="specimen__stage" data-columns={columns}>
             <div className="specimen__head">
               <span className="eyebrow">01 / LIVE SPECIMEN — GRID 04 TO 12</span>
               <span className="specimen__counter">
@@ -38,23 +35,11 @@ export function SpecimenScrub() {
             </div>
 
             <div className="specimen__field">
-              <div
-                className="specimen__glyph"
-                style={{
-                  fontSize: `${size}vw`,
-                  letterSpacing: `${tracking}em`,
-                  fontWeight: WEIGHTS[activeWeight].weight,
-                }}
-                aria-hidden="true"
-              >
+              <div className="specimen__glyph" aria-hidden="true">
                 08
               </div>
 
-              <div
-                className="specimen__columns"
-                style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-                aria-hidden="true"
-              >
+              <div className="specimen__columns" aria-hidden="true">
                 {Array.from({ length: columns }, (_, index) => (
                   <span
                     key={index}
@@ -103,7 +88,7 @@ export function SpecimenScrub() {
                 <strong>{WEIGHTS[activeWeight].label.toUpperCase()}</strong>
               </div>
               <div className="specimen__bar" aria-hidden="true">
-                <span style={{ width: `${p * 100}%` }} />
+                <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
               </div>
             </div>
           </div>
