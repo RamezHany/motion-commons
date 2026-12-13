@@ -27,4 +27,3 @@ export { ImageReveal, type ImageRevealProps } from "./components/image-reveal.js
 export { VideoScrub, type VideoScrubProps } from "./components/video-scrub.js";
 export { FrameSequence, type FrameSequenceProps } from "./components/frame-sequence.js";
 
-export const VERSION = "0.1.0";

@@ -10,7 +10,8 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./src/styles.css"
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -31,5 +32,29 @@
     "@types/react-dom": "19.3.0",
     "typescript": "5.9.3"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RamezHany/motion-commons.git",
+    "directory": "packages/motion"
+  },
+  "homepage": "https://github.com/RamezHany/motion-commons#readme",
+  "bugs": {
+    "url": "https://github.com/RamezHany/motion-commons/issues"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "motion",
+    "animation",
+    "scroll",
+    "reveal",
+    "parallax",
+    "hooks"
+  ],
+  "author": "Ramez Hany <ramzh06@gmail.com>",
+  "module": "./dist/index.js",
+  "sideEffects": [
+    "./src/styles.css"
+  ]
 }

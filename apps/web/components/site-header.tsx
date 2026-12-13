@@ -27,7 +27,7 @@ export function SiteHeader() {
             Star on GitHub
           </a>
         </nav>
-        <span className="site-header__version">v0.1.0</span>
+        <span className="site-header__version">v0.1.2</span>
       </div>
     </header>
   );

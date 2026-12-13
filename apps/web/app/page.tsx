@@ -81,7 +81,7 @@ export default function Home() {
     <main className="home">
       <section className="hero">
         <div className="hero__meta">
-          <span className="eyebrow">Motion Commons / v0.1.0</span>
+          <span className="eyebrow">Motion Commons / v0.1.2</span>
           <span className="eyebrow">Next.js · Scroll-native</span>
           <HeroMark />
         </div>

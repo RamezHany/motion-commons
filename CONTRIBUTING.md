@@ -58,3 +58,7 @@ Anything borrowed from someone else, including a technique, component, asset, or
 ## Bugs
 
 Report bugs through GitHub Issues with reproduction steps, expected behaviour, actual behaviour, and screenshots where useful. Security issues follow `SECURITY.md`.
+
+## Dependency updates
+
+Dependabot opens weekly npm update PRs. As of v0.1.2 the direct versions are intentional and audited (0 vulnerabilities); planned follow-ups are `next` 16.5.1, a TypeScript bump and an `@types/node` major refresh. Track them as separate issues rather than mixing them into feature PRs.

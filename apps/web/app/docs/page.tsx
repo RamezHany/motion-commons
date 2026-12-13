@@ -37,7 +37,7 @@ export default function DocsPage() {
   return (
     <main className="docs">
       <div className="docs__intro">
-        <span className="eyebrow">Documentation / v0.1.0</span>
+        <span className="eyebrow">Documentation / v0.1.2</span>
         <h1 className="docs__title">Motion you can read.</h1>
         <p className="docs__lead">
           Small primitives for scroll-driven sites: view tracking, reveals, parallax,
