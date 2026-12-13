@@ -71,6 +71,8 @@ export function ImageReveal({
     >
       <div
         className="hf-image__clip"
+        inert={!visible || undefined}
+        aria-hidden={!visible || undefined}
         style={
           scrollMode
             ? ({ clipPath: clipInset(direction, localProgress) } as CSSProperties)

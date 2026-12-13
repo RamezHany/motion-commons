@@ -1,5 +1,11 @@
 /* Motion Commons — opt-in stylesheet. All effects honor prefers-reduced-motion. */
 
+/* #622: a visible focus indicator for every interactive element in every app. */
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, #0b5fff);
+  outline-offset: 2px;
+}
+
 .hf-reveal,
 .hf-image,
 .hf-text__unit {
@@ -20,6 +26,7 @@
 }
 
 .hf-reveal[data-state="hidden"] {
+  pointer-events: none;
   opacity: 0;
   transform: translate3d(var(--hf-x, 0px), var(--hf-y, 1.5rem), 0)
     scale(var(--hf-scale, 1));
@@ -104,6 +111,7 @@
 }
 
 .hf-text--inView[data-state="hidden"] .hf-text__unit {
+  pointer-events: none;
   opacity: 0;
   transform: translate3d(0, 0.8em, 0) rotate(2deg);
   filter: blur(4px);
@@ -134,6 +142,10 @@
 */
 .hf-image {
   position: relative;
+}
+
+.hf-image[data-state="hidden"] {
+  pointer-events: none;
 }
 
 .hf-image__clip {

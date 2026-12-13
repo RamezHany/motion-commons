@@ -33,6 +33,8 @@ jobs:
         run: npm run build -w @motion-commons/motion
       - name: Typecheck
         run: npm run typecheck
+      - name: Check contrast tokens
+        run: npm run check:contrast
       - name: Test
         run: npm test
       - name: Audit

@@ -741,7 +741,7 @@ svg {
 }
 
 .hero__line--outline {
-  color: rgba(242, 239, 233, 0.32);
+  color: rgba(242, 239, 233, 0.46);
   -webkit-text-stroke: 2.5px var(--paper);
   paint-order: stroke fill;
 }

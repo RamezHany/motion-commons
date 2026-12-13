@@ -1416,7 +1416,10 @@ ol {
 
   .making__body,
   .making__ledger {
-    display: none;
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
   }
 
   .making__foot span:last-child {

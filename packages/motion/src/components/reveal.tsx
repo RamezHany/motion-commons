@@ -51,6 +51,8 @@ export function Reveal({
       ref={ref}
       className={classes}
       data-state={visible ? "visible" : "hidden"}
+      inert={!visible || undefined}
+      aria-hidden={!visible || undefined}
       style={{ ...revealVars(variant, distance, delay, duration), ...style }}
     >
       {/*

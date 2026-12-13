@@ -1,7 +1,7 @@
 :root {
   --canvas: #f4f1e9;
   --ink: #15130f;
-  --terra: #b35731;
+  --terra: #ad542f;
   --rule: rgba(21, 19, 15, 0.2);
   --muted: rgba(21, 19, 15, 0.6);
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
@@ -858,7 +858,10 @@ a {
   }
 
   .stage__detail {
-    display: none;
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 0.5rem;
   }
 
   .throwing__list {

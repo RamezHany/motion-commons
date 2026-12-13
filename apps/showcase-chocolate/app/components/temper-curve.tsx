@@ -105,7 +105,7 @@ export function TemperCurve() {
                 </div>
               </div>
 
-              <div className="temper__readout" aria-live="polite">
+              <div className="temper__readout">
                 <span className="temper__readout-label">BOWL TEMPERATURE</span>
                 <span className="temper__value">
                   {temp.toFixed(1)}

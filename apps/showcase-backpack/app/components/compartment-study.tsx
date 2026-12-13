@@ -52,6 +52,7 @@ function BayPanel({
     <div
       className={`bay bay--${index + 1}`}
       data-active={active ? "true" : "false"}
+      aria-current={active ? "step" : undefined}
     >
       <div
         className="bay__inside"
