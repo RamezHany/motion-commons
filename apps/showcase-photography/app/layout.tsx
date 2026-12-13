@@ -24,6 +24,21 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ramezhany.github.io/motion-commons/"),
+  alternates: { canonical: "https://ramezhany.github.io/motion-commons/showcase/photography/" },
+  openGraph: {
+    type: "website",
+    siteName: "Motion Commons",
+    url: "https://ramezhany.github.io/motion-commons/showcase/photography/",
+    images: [{ url: "https://ramezhany.github.io/motion-commons/social-preview.png", width: 1200, height: 630, alt: "Motion Commons showcase" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@RamezHany",
+    creator: "@RamezHany",
+    images: ["https://ramezhany.github.io/motion-commons/social-preview.png"],
+  },
+
   title: "STILL / HERE — Photography Portfolio",
   description:
     "STILL / HERE is a photography portfolio of twenty-four prints in three series: LOW TIDE, NORTH WINDOW and NIGHT TRANSIT. Each print is an edition of twelve plus two artist proofs.",
