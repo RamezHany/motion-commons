@@ -33,7 +33,7 @@ export default function Page() {
 
             <div className="hero__foot">
               <p className="hero__lead">
-                One sitting per service. The menu is rewritten every Tuesday to follow what arrives;
+                Two sittings each evening. The menu is rewritten every Tuesday to follow what arrives;
                 the room, the pass, and the forty-two seats stay exactly where they are.
               </p>
               <a className="button" href="#menu">
@@ -63,7 +63,7 @@ export default function Page() {
               <br />
               seats. No
               <br />
-              second sitting.
+              two sittings.
             </h2>
             <div className="room__columns">
               <Reveal as="p" variant="up" delay={80}>
@@ -116,9 +116,9 @@ export default function Page() {
             Reservations open on the first of each month for the month after. Forty-two seats,
             twelve tables, one counter. No exceptions.
           </p>
-          <a className="button button--solid" href="mailto:reservations@tablenine.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Reserve a table <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </Reveal>
         <ClosingMark className="endcap__mark" />
         <footer className="footer">

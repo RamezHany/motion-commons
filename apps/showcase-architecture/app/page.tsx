@@ -129,9 +129,9 @@ export default function Page() {
 
         <div className="endcap">
           <h2>Got a building that deserves a second life?</h2>
-          <a className="button button--solid" href="mailto:studio@axis.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Start a project <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

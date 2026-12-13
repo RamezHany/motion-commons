@@ -1,4 +1,4 @@
-# LEDGER — showcase
+# LEDGER
 
 A Next.js 16 App Router showcase for LEDGER, a business finance app.
 

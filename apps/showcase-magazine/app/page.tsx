@@ -170,9 +170,9 @@ export default function Page() {
           €24 for a single issue. €132 for six, posted in a paper wrap with digital access
           on publication day. Printed in Ghent, shipped from Lisbon.
         </p>
-        <a className="button button--solid" href="mailto:subscriptions@section.example">
+        <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
           SUBSCRIBE <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
       </section>
 
       <footer className="footer">

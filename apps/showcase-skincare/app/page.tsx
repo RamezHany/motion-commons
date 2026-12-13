@@ -215,9 +215,9 @@ export default function Page() {
               One supply covers a full skin cycle: serum, cream, and a mask for the days
               that need a reset. No refills, no subscriptions, no extras.
             </p>
-            <a className="button button--accent" href="mailto:lab@skin-04.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Start the routine <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

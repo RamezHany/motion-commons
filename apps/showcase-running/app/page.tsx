@@ -100,7 +100,7 @@ export default function Page() {
             <tr>
               <th scope="row">Groups</th>
               <td>
-                03 — Easy 5 km at 06:30/km, Tempo 8 km at 05:20/km, Long 14 km
+                03 — Easy 5 km at 06:30/km, Tempo 8 km at 04:45/km, Long 14 km
                 at 05:45/km
               </td>
             </tr>

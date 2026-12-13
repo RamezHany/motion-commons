@@ -133,9 +133,9 @@ export default function Page() {
             its lot, its Scoville result and the day it was bottled. We pack in the
             morning and ship the same day.
           </p>
-          <a className="button button--solid" href="mailto:heat@heat8.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Order by the bottle <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

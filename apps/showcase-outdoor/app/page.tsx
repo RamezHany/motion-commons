@@ -125,9 +125,9 @@ export default function Page() {
           </div>
         </div>
 
-        <a className="cta cta--end" href="mailto:kit@field12.example">
+        <span className="cta cta--end" role="link" aria-disabled="true" data-demo-cta>
           Order the twelve-piece kit — 1,180 EUR <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
 
         <footer className="foot">
           <span>FIELD / 12 — Edition 01</span>

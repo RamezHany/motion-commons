@@ -146,9 +146,9 @@ export default function Page() {
               tour and we will walk the floor from mash tun to cold room before the
               evening rush.
             </p>
-            <a className="button button--accent" href="mailto:taproom@yeastfour.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Book a taproom table <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

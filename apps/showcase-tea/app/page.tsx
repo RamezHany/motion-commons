@@ -159,9 +159,9 @@ export default function Page() {
 
         <div className="endcap">
           <h2>Thursday tasting. Four teas. Eight seats.</h2>
-          <a className="button button--solid" href="mailto:hello@steep-twelve.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Reserve a seat <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

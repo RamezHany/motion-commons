@@ -173,9 +173,9 @@ export default function Page() {
               One hundred and twenty jars, ten days of rest, and a number stamped while
               the wax is still soft. The next pour starts when this one is boxed.
             </p>
-            <a className="button button--accent" href="mailto:hello@wick-06.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Ask for a jar <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

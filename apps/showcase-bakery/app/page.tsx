@@ -84,9 +84,9 @@ export default function Home() {
             </h2>
           </div>
           <Reveal variant="clip" className="counter__cta-wrap" threshold={0.08}>
-            <a className="button" href="mailto:loaves@crumb06.example">
+            <span className="button" role="link" aria-disabled="true" data-demo-cta>
               Write to the bakery <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </Reveal>
         </div>
         <div className="counter__stats">

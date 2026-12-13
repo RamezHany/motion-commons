@@ -94,9 +94,9 @@ export default function Page() {
           <br />
           destination.
         </h2>
-        <a className="button button--solid" href="mailto:ops@route01.example">
+        <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
           Request a lane quote <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
       </section>
 
       <footer className="footer">

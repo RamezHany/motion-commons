@@ -100,7 +100,7 @@ export function ScoopStack() {
           const active = Math.min(4, Math.round(fill));
           const current = flavours[active];
           /* Hard cut: outgoing flavour copy is fully gone before the next arrives. */
-          const showCopy = true;
+          const showCopy = true; // always-visible copy for the static pose
 
           return (
             <div className="stack__grid">

@@ -98,9 +98,9 @@ export default function Page() {
             long decision.
           </h2>
           <p>Bring us the address. We will bring the survey, the section, and an honest area.</p>
-          <a className="button button--solid" href="mailto:studio@plan01.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Start with a survey <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </Reveal>
         <footer className="footer">
           <span>PLAN / 01 — Real estate studio</span>

@@ -129,9 +129,9 @@ export default function Page() {
             the morning, the 14:00 churn in the afternoon, and we write the time on the
             lid.
           </p>
-          <a className="button button--solid" href="mailto:scoop@cold5.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Order a tub <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

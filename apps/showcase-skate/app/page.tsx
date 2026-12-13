@@ -90,9 +90,9 @@ export default function Page() {
           </div>
         </div>
 
-        <a className="cta cta--end" href="mailto:orders@curb.example">
+        <span className="cta cta--end" role="link" aria-disabled="true" data-demo-cta>
           Shop the deck — €79 <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
 
         <footer className="foot">
           <span>CURB — Skateboards / Bristol, UK</span>

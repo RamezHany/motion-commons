@@ -231,9 +231,9 @@ export default function Page() {
               Shade cards are mailed flat, with all twenty-four pans and both finishes, so
               the number you pick is the number you receive.
             </p>
-            <a className="button button--accent" href="mailto:studio@pigment.example">
+            <span className="button button--accent" role="link" aria-disabled="true" data-demo-cta>
               Request a shade card <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </div>
         </div>
 

@@ -2,7 +2,7 @@
 
 A Next.js App Router showcase for a Chicago record label. The page is a sleeve-note in motion: an oversized statement, a pinned turntable that turns and flips from side A to side B, a scroll-scrubbed running order, three drawn sleeves, a run-out detail and a catalogue ledger.
 
-Everything visible is drawn in CSS and SVG — the platter, groove rings, tonearm, waveform, sleeve marks and matrix etching. No images, video, or external assets are loaded, and no fonts beyond those loaded through `next/font/google` (Space Grotesk, Inter, Space Mono).
+Everything visible is drawn in CSS and SVG — the platter, groove rings, tonearm, waveform, sleeve marks and matrix etching. No images, video, or external assets are loaded, and no fonts beyond those loaded through `next/font/google` (IBM Plex Mono, IBM Plex Sans, Oswald).
 
 ## Run
 

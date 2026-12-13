@@ -3,14 +3,13 @@
 import { ScrollScrub } from "@motion-commons/motion";
 import { ShoeDrawing } from "./shoe-art";
 
-function viewFor(angle: number) {
-  if (angle < 30 || angle >= 330) return "LATERAL / OUTSIDE";
-  if (angle < 90) return "FRONT THREE-QUARTER";
-  if (angle < 150) return "MEDIAL / INSIDE";
-  if (angle < 210) return "HEEL / REAR";
-  if (angle < 270) return "LATERAL THREE-QUARTER";
-  return "TOE / FOREFOOT";
-}
+const VIEW_LABELS: Record<ReturnType<typeof shoeView>, string> = {
+  lateral: "LATERAL / OUTSIDE",
+  threeQuarter: "FRONT THREE-QUARTER",
+  toe: "TOE / FOREFOOT",
+  heel: "HEEL / REAR",
+  medial: "MEDIAL / INSIDE",
+};
 
 function shoeView(angle: number): "lateral" | "threeQuarter" | "toe" | "heel" | "medial" {
   if (angle < 30 || angle >= 330) return "lateral";
@@ -57,7 +56,7 @@ export function Turntable() {
                   className="shoe shoe--flat"
                   style={{ transform: `rotateZ(${tilt}deg)` }}
                   role="img"
-                  aria-label={`GW/01 Field Runner at ${angle} degrees, ${viewFor(angle)} view`}
+                  aria-label={`GW/01 Field Runner at ${angle} degrees, ${VIEW_LABELS[view]} view`}
                 >
                   <div className="shoe__face shoe__face--single" key={view}>
                     <ShoeDrawing view={view} />
@@ -74,7 +73,7 @@ export function Turntable() {
                   {String(angle).padStart(3, "0")}
                   <span>°</span>
                 </div>
-                <div className="turntable__view">{viewFor(angle)}</div>
+                <div className="turntable__view">{VIEW_LABELS[view]}</div>
                 <div className="turntable__rail" aria-hidden="true">
                   <span style={{ width: `${progress * 100}%` }} />
                 </div>

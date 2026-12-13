@@ -147,9 +147,9 @@ export default function Page() {
             Tell us which blend and how many bottles. We press in the morning, deliver
             the same day, and mark the cap with the time it left the room.
           </p>
-          <a className="button button--solid" href="mailto:press@pulp3.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Find your blend <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

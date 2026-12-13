@@ -73,9 +73,9 @@ export default function Page() {
           </div>
         </div>
 
-        <a className="cta cta--end" href="mailto:hello@join03.example">
+        <span className="cta cta--end" role="link" aria-disabled="true" data-demo-cta>
           Commission the 03 chair — from €680 <span aria-hidden="true">↗</span>
-        </a>
+        </span><span className="demo-note">Demo — not bookable</span>
 
         <footer className="foot">
           <div className="foot__brand">

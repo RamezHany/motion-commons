@@ -113,9 +113,9 @@ export default function Home() {
             </h2>
           </div>
           <Reveal variant="clip" className="commission__cta-wrap">
-            <a className="button" href="mailto:studio@aurel.example">
+            <span className="button" role="link" aria-disabled="true" data-demo-cta>
               Begin a commission <span aria-hidden="true">↗</span>
-            </a>
+            </span><span className="demo-note">Demo — not bookable</span>
           </Reveal>
         </div>
 

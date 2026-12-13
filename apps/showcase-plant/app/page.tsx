@@ -133,9 +133,9 @@ export default function Page() {
             Write with the room, the window, and the address. We will tell you which of
             the two ranges fits and put it on the Tuesday round.
           </p>
-          <a className="button button--solid" href="mailto:hello@leaf02.example">
+          <span className="button button--solid" role="link" aria-disabled="true" data-demo-cta>
             Reserve a Tuesday delivery <span aria-hidden="true">↗</span>
-          </a>
+          </span><span className="demo-note">Demo — not bookable</span>
         </div>
 
         <footer className="footer">

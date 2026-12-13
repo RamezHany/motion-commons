@@ -39,7 +39,7 @@ export default function Page() {
           <div className="hero__lead-block">
             <p className="hero__lead">
               CARRY / 04 is a 22-litre pack cut from 1680D ballistic weave.
-              Three compartments, an 18-litre laptop sleeve, and four ways to
+              Three compartments, an 4-litre laptop sleeve, and four ways to
               carry it. No loose ends, no digging at the door.
             </p>
             <div className="hero__actions">
@@ -72,7 +72,7 @@ export default function Page() {
         <span>22 L CAPACITY</span>
         <span>1680 D SHELL</span>
         <span>04 CARRY MODES</span>
-        <span>18 L LAPTOP SLEEVE</span>
+        <span>4 L LAPTOP SLEEVE</span>
       </div>
 
       <CompartmentStudy />
@@ -105,7 +105,7 @@ export default function Page() {
             </tr>
             <tr>
               <th scope="row">Laptop</th>
-              <td>18 L padded sleeve, suspended 18 mm off the base, fits 16-inch</td>
+              <td>4 L padded sleeve, suspended 18 mm off the base, fits 16-inch</td>
             </tr>
             <tr>
               <th scope="row">Carry modes</th>
