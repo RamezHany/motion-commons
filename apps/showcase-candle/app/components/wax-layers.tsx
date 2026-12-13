@@ -42,7 +42,7 @@ export function WaxLayers() {
       start="top"
       end="bottom"
     >
-      {(progress) => {
+      {(progress, reduced) => {
         const p = clamp(progress);
         const count = layers.length;
         const scaled = p * count;
@@ -77,7 +77,7 @@ export function WaxLayers() {
                     else if (t < 0.12) detailOpacity = t / 0.12;
                     else if (index === count - 1 || t <= 0.88) detailOpacity = 1;
                     else detailOpacity = 1 - (t - 0.88) / 0.12;
-                    detailOpacity = Math.max(detailOpacity, 0.92);
+                    detailOpacity = reduced ? 1 : Math.max(detailOpacity, 0.92);
                   }
 
                   return (

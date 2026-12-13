@@ -28,9 +28,9 @@ const stages = [
 ];
 
 /** Exclusive stage: outgoing copy fully hidden before the next appears. */
-function stageVisibility(scaled: number, index: number) {
+function stageVisibility(scaled: number, index: number, reduced = false) {
   const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
-  if (index !== active) {
+  if (index !== active && !reduced) {
     return { opacity: 0, visibility: "hidden" as const, local: 0 };
   }
   const local = clamp(scaled - active);
@@ -171,7 +171,7 @@ export function ThrowingStages() {
       start="top"
       end="bottom"
     >
-      {(progress) => {
+      {(progress, reduced) => {
         const p = clamp(progress);
         const scaled = p * 3;
         const active = Math.min(2, Math.floor(Math.min(scaled, 2.999)));
@@ -218,7 +218,7 @@ export function ThrowingStages() {
 
               <div className="throwing__list">
                 {stages.map((stage, index) => {
-                  const { opacity, visibility, local } = stageVisibility(scaled, index);
+                  const { opacity, visibility, local } = stageVisibility(scaled, index, reduced);
                   const barStyle = { width: `${local * 100}%` } as CSSProperties;
                   const rowStyle = { opacity, visibility } as CSSProperties;
 

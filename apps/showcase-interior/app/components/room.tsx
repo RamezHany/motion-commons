@@ -34,7 +34,7 @@ function detailVisibility(scaled: number, index: number) {
     return { opacity: 0, visibility: "hidden" as const };
   }
   const local = scaled - active;
-  const hold = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+  const hold = local < 0.1 ? local / 0.1 : local > 0.9 && index < BEATS.length - 1 ? (1 - local) / 0.1 : 1;
   const clamped = Math.min(1, Math.max(0, hold));
   const visible = clamped > 0.04;
   return {

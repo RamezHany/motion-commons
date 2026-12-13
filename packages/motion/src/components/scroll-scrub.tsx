@@ -7,8 +7,8 @@ import {
 } from "../hooks/use-scroll-progress.js";
 
 export interface ScrollScrubProps {
-  /** Receives progress from 0 to 1 on every scroll frame. */
-  children: (progress: number) => ReactNode;
+  /** Receives progress from 0 to 1 and whether reduced motion is active. */
+  children: (progress: number, reduced: boolean) => ReactNode;
   start?: ScrollAnchor;
   end?: ScrollAnchor;
   disabled?: boolean;
@@ -25,7 +25,7 @@ export function ScrollScrub({
   className,
   style,
 }: ScrollScrubProps) {
-  const { ref, progress } = useScrollProgress<HTMLDivElement>({
+  const { ref, progress, reduced } = useScrollProgress<HTMLDivElement>({
     start,
     end,
     disabled,
@@ -35,9 +35,10 @@ export function ScrollScrub({
     <div
       ref={ref}
       className={className}
+      data-reduced={reduced ? "true" : undefined}
       style={{ ...style, "--hf-progress": progress } as CSSProperties}
     >
-      {children(progress)}
+      {children(progress, reduced)}
     </div>
   );
 }

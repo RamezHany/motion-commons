@@ -152,7 +152,7 @@ function PyramidPin() {
       start="top"
       end="bottom"
     >
-      {(progress) => {
+      {(progress, reduced) => {
         const p = clamp(progress);
         const active = p >= 0.7 ? 2 : p >= 0.36 ? 1 : 0;
 
@@ -164,7 +164,7 @@ function PyramidPin() {
             </div>
 
             <div className="pyramid__scene">
-              <FlaconCard progress={p} />
+              <FlaconCard progress={reduced ? 1 : p} />
 
               <div className="pyramid__tiers" data-active={String(active)}>
                 {tiers.map((tier, index) => (
@@ -173,6 +173,7 @@ function PyramidPin() {
                     tier={tier}
                     index={index}
                     active={active}
+                    forceOpen={reduced}
                   />
                 ))}
               </div>

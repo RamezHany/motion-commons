@@ -55,7 +55,7 @@ export function Chapters() {
         start="top"
         end="bottom"
       >
-        {(raw) => {
+        {(raw, reduced) => {
           const p = clamp01(raw);
           const active = Math.min(
             CHAPTERS.length - 1,
@@ -81,9 +81,9 @@ export function Chapters() {
                 {CHAPTERS.map((chapter, index) => {
                   const isActive = index === active;
                   const style = {
-                    opacity: isActive ? 1 : 0,
-                    visibility: isActive ? "visible" : "hidden",
-                    pointerEvents: isActive ? "auto" : "none",
+                    opacity: reduced || isActive ? 1 : 0,
+                    visibility: reduced || isActive ? "visible" : "hidden",
+                    pointerEvents: reduced || isActive ? "auto" : "none",
                   } as CSSProperties;
 
                   return (
@@ -91,7 +91,7 @@ export function Chapters() {
                       className={isActive ? "chapter is-active" : "chapter"}
                       key={chapter.no}
                       style={style}
-                      aria-hidden={!isActive}
+                      aria-hidden={!(reduced || isActive)}
                     >
                       <div className="chapter__art">
                         <ChapterArt kind={chapter.art} />

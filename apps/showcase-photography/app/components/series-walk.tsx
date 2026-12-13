@@ -59,7 +59,7 @@ export function SeriesWalk() {
           const current = series[active];
           const local = band - active;
           // Hard cut between chapters so outgoing copy never ghosts over the next.
-          const copyOpacity = local < 0.12 ? local / 0.12 : local > 0.88 ? (1 - local) / 0.12 : 1;
+          const copyOpacity = local < 0.12 ? local / 0.12 : local > 0.88 && active < series.length - 1 ? (1 - local) / 0.12 : 1;
 
           return (
             <>

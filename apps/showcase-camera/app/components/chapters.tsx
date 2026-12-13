@@ -41,7 +41,7 @@ export function Chapters() {
       stageClassName="chapters__stage"
       length="130vh"
     >
-      {(progress) => {
+      {(progress, reduced) => {
         const p = clamp(progress);
         const eased = easeOutCubic(p);
         const active = Math.min(CHAPTERS.length - 1, Math.floor(p * CHAPTERS.length));
@@ -129,9 +129,9 @@ export function Chapters() {
                     key={chapter.number}
                     style={
                       {
-                        opacity: isActive ? 1 : 0,
-                        visibility: isActive ? "visible" : "hidden",
-                        pointerEvents: isActive ? "auto" : "none",
+                        opacity: reduced || isActive ? 1 : 0,
+                        visibility: reduced || isActive ? "visible" : "hidden",
+                        pointerEvents: reduced || isActive ? "auto" : "none",
                       } as CSSProperties
                     }
                   >

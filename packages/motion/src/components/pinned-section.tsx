@@ -1,15 +1,14 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { useReducedMotion } from "../hooks/use-reduced-motion.js";
 import {
   useScrollProgress,
   type ScrollAnchor,
 } from "../hooks/use-scroll-progress.js";
 
 export interface PinnedSectionProps {
-  /** Receives progress from 0 to 1 while the section is pinned. */
-  children: ReactNode | ((progress: number) => ReactNode);
+  /** Receives progress from 0 to 1 and whether reduced motion is active. */
+  children: ReactNode | ((progress: number, reduced: boolean) => ReactNode);
   /** Extra scroll distance after the first viewport. Defaults to "100vh". */
   length?: string | number;
   start?: ScrollAnchor;
@@ -29,10 +28,10 @@ export function PinnedSection({
   stageClassName,
   style,
 }: PinnedSectionProps) {
-  const { ref, progress } = useScrollProgress<HTMLDivElement>({ start, end });
-  const reduced = useReducedMotion();
+  const { ref, progress, reduced } = useScrollProgress<HTMLDivElement>({ start, end });
   const lengthValue = typeof length === "number" ? `${length}px` : length;
-  const content = typeof children === "function" ? children(progress) : children;
+  const content =
+    typeof children === "function" ? children(progress, reduced) : children;
 
   return (
     <div

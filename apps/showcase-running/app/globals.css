@@ -1710,7 +1710,7 @@ ul {
 /* Round 7 — no empty cream viewport after the mile-marker pin releases. */
 @media (max-width: 600px) {
   .miles__pin.hf-pin {
-    height: calc(100svh + 14vh) !important;
+    height: calc(100svh + 14vh);
   }
 }
 

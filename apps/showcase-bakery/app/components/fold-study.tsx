@@ -114,7 +114,7 @@ export function FoldStudy() {
     <section className="fold" id="method" aria-labelledby="method-title">
       <ScrollScrub className="fold__scroll" start="top" end="bottom">
         {(progress) => {
-          const p = reduced ? 1 : clamp01(progress);
+          const p = reduced ? 0.5 : clamp01(progress);
           const foldCount = Math.min(4, Math.floor(p * 4) + 1);
           const hydration = Math.round(62 + p * 16);
           const stageStyle = {
@@ -129,7 +129,7 @@ export function FoldStudy() {
             <div className="fold__stage" style={stageStyle} data-exit={p > 0.88 ? "true" : "false"}>
               <div
                 className="fold__scene"
-                style={{ opacity: p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1 }}
+                style={{ opacity: p <= 0.88 ? 1 : 1 - (p - 0.88) / 0.12 }}
               >
                 <span className="fold__frame" aria-hidden="true" />
                 <div className="fold__art" aria-hidden="true">
@@ -142,7 +142,7 @@ export function FoldStudy() {
 
               <div
                 className="fold__readout"
-                style={{ opacity: p > 0.88 ? 1 - (p - 0.88) / 0.12 : 1 }}
+                style={{ opacity: p <= 0.88 ? 1 : 1 - (p - 0.88) / 0.12 }}
               >
                 <p className="kicker">02 / THE METHOD</p>
                 <h2 className="fold__title" id="method-title">
