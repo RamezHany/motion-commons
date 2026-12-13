@@ -41,11 +41,11 @@ npm test
 npm run build
 ```
 
-The library is linked into the web app through npm workspaces. It is not published to a registry. Do not publish or deploy without saying so in the session.
+The library is linked into the web app through npm workspaces. It is publishable at version 0.1.2 but has not been published to a registry.
 
 ## Use in another Next.js site
 
-After the package is published:
+When the package is published:
 
 ```bash
 npm install @motion-commons/motion
@@ -117,7 +117,7 @@ Examples:
 3. Clothing brand
 4. Stickers brand
 
-The current index previews eight directions: marketing studio, pen brand, clothing brand, sticker brand, architecture studio, coffee roaster, sneaker label, and music festival.
+The current index previews eight featured directions: FIELDWORK (research studio), FORM & SEAM (clothing label), SLOW BURN (hot sauce), SKIN / 04 (skincare), REP / 01 (gym), CARRY / 04 (backpack), COLD / 5 (drinks), and HABITAT (outdoor gear).
 
 Each showcase can be its own repo. Target feel: the GSAP site, scroll-driven cinematic motion, polished and not generic.
 
@@ -184,7 +184,7 @@ Every showcase is a Next.js app in this workspace so each one imports the librar
 | `@motion-commons/showcase-outdoor` | Outdoor gear | `npm run dev -w @motion-commons/showcase-outdoor` |
 | `@motion-commons/showcase-logistics` | Logistics company | `npm run dev -w @motion-commons/showcase-logistics` |
 
-Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase uses CSS-only visuals; no external images, fonts, or video assets.
+Use `npm run dev:all` to start every app, or `npm run build` to build all workspaces. Every showcase draws its visuals in CSS and SVG. Fonts are self-hosted at build time through next/font/google; no external images or video assets are loaded.
 
 ## FAQ
 

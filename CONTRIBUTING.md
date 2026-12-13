@@ -53,6 +53,7 @@ Anything borrowed from someone else, including a technique, component, asset, or
 - Branch from `main`, open a PR with `Closes #<n>` in the body when it fixes an issue, and wait for the `verify` check in `.github/workflows/ci.yml` plus a review before merging. CI does not grant merge permission by itself.
 - GitHub Pages deploys from `main` through `.github/workflows/deploy-pages.yml`.
 - Do not create git tags or GitHub releases.
+- Do not publish the package or deploy without saying so in the session explicitly.
 
 ## Bugs
 
