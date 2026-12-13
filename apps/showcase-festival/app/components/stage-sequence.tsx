@@ -300,7 +300,7 @@ export function StageSequence() {
                     <span
                       className="stages__tab-fill"
                       style={{
-                        width: `${Math.max(0, Math.min(1, progress * 3 - i)) * 100}%`,
+                        transform: `scaleX(${Math.max(0, Math.min(1, progress * 3 - i))})`, transformOrigin: "left",
                       }}
                     />
                   </div>

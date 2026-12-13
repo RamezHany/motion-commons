@@ -159,7 +159,7 @@ export function BuildChapter() {
                 })}
                 <div className="build__wrap" />
                 <span className="build__progress">
-                  <span style={{ width: `${Math.max(0.45, progress) * 100}%` }} />
+                  <span style={{ transform: `scaleX(${Math.max(0.45, progress)})`, transformOrigin: "left" }} />
                 </span>
               </div>
 

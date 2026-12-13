@@ -184,7 +184,7 @@ export function ThrowingStages() {
         const belly = Math.round(110 + pull * 42 - trim * 14);
         const foot = Math.round(78 + pull * 8 - trim * 10);
 
-        const trackStyle = { width: `${p * 100}%` } as CSSProperties;
+        const trackStyle = { transform: `scaleX(${p})`, transformOrigin: "left" } as CSSProperties;
 
         return (
           <div className="throwing__inner">

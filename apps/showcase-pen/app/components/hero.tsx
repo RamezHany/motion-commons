@@ -55,7 +55,7 @@ export function Hero() {
             <span>01 / NIB</span>
             <span className="hero__scroll">
               Scroll to uncap — lift {String(Math.round(progress * 100)).padStart(3, "0")}%
-              <i style={{ width: `${progress * 100}%` }} aria-hidden="true" />
+              <i style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} aria-hidden="true" />
             </span>
           </div>
         </div>

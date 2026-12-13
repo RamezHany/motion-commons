@@ -220,7 +220,7 @@ export function ProcessChapter() {
                 <div className="process__rail">
                   <div
                     className="process__rail-fill"
-                    style={{ width: `${progress * 100}%` }}
+                    style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }}
                   />
                 </div>
                 <span className="process__pct">

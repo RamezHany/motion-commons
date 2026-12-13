@@ -186,7 +186,7 @@ function PyramidPin() {
                   <span className="pyramid__clock-end">12:00</span>
                 </div>
                 <div className="pyramid__scale">
-                  <span className="pyramid__scale-fill" style={{ width: `${p * 100}%` }} />
+                  <span className="pyramid__scale-fill" style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                   {tiers.map((tier, index) => (
                     <span
                       key={tier.index}
@@ -216,7 +216,7 @@ function PyramidPin() {
               <span className="pyramid__percent">{Math.round(p * 100)}%</span>
             </div>
             <div className="pyramid__track" aria-hidden="true">
-              <span style={{ width: `${p * 100}%` }} />
+              <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
             </div>
           </div>
         );

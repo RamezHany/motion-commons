@@ -86,7 +86,7 @@ export function Spectrum() {
                   <span>16 kHz</span>
                 </div>
                 <div className="spectrum__rail" aria-hidden="true">
-                  <span style={{ width: `${p * 100}%` }} />
+                  <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                 </div>
               </div>
             </div>

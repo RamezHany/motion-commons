@@ -29,7 +29,7 @@ export function Details() {
             <div className="details__scrub-track">
               <div
                 className="details__scrub-fill"
-                style={{ width: `${progress * 100}%` }}
+                style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }}
               />
             </div>
           </>

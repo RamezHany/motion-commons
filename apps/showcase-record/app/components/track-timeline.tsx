@@ -52,7 +52,7 @@ export function TrackTimeline() {
                 </div>
 
                 <div className="tracks__rail" aria-hidden="true">
-                  <span style={{ width: `${p * 100}%` }} />
+                  <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                 </div>
 
                 <div className="tracks__list">

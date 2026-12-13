@@ -31,7 +31,7 @@ export function SteepTimer() {
       {(progress) => {
         const p = clamp(progress);
         const current = step(p);
-        const trackStyle: CSSProperties = { width: `${p * 100}%` };
+        const trackStyle: CSSProperties = { transform: `scaleX(${p})`, transformOrigin: "left" };
 
         return (
           <div className="timer__frame">

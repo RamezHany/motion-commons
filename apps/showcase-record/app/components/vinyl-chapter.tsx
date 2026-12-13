@@ -161,7 +161,7 @@ export function VinylChapter() {
                   </p>
 
                   <div className="grooves__rail" aria-hidden="true">
-                    <span style={{ width: `${progress * 100}%` }} />
+                    <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                   </div>
                   <div className="grooves__readout">
                     <span className="eyebrow">Now playing / SIDE {side.key}</span>

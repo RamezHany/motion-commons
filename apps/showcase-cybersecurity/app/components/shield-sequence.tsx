@@ -104,7 +104,7 @@ export function ShieldSequence() {
               <div className="shield__foot">
                 <span className="eyebrow">PERIMETER → IDENTITY → RESPONSE</span>
                 <span className="shield__progress">
-                  <span style={{ width: `${progress * 100}%` }} />
+                  <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                 </span>
                 <span className="eyebrow">LOCK / 02</span>
               </div>

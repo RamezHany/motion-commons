@@ -57,7 +57,7 @@ export function Engagements() {
                   <span className="chapter__big">{current.number}</span>
                   <span className="chapter__of">/ 03</span>
                   <div className="chapter__meter">
-                    <span style={{ width: `${p * 100}%` }} />
+                    <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
                   </div>
                 </div>
 

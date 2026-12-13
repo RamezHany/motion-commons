@@ -113,7 +113,7 @@ export function Worlds() {
                 <div className="worlds__meter">
                   <span className="eyebrow">TRAVERSE</span>
                   <div className="worlds__rail">
-                    <span style={{ width: `${clamp01(progress) * 100}%` }} />
+                    <span style={{ transform: `scaleX(${clamp01(progress)})`, transformOrigin: "left" }} />
                   </div>
                   <span className="worlds__percent">
                     {Math.round(clamp01(progress) * 100)}%

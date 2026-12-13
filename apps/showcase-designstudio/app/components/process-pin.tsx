@@ -177,7 +177,7 @@ export function ProcessPin() {
             <div className="process__foot">
               <span>ONE TEAM / ONE DECISION MAKER / NO HANDOVER GAP</span>
               <div className="process__track" aria-hidden="true">
-                <span style={{ width: `${p * 100}%` }} />
+                <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
               </div>
             </div>
           </div>

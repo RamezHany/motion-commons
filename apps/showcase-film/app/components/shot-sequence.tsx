@@ -129,7 +129,7 @@ function CutArt({ progress }: { progress: number }) {
           <span className={index % 3 === 0 ? "is-cut" : ""} key={index} />
         ))}
       </div>
-      <div className="cutboard__line" style={{ left: `${progress * 100}%` }} />
+      <div className="cutboard__line hf-cursor-x" style={{ "--hf-cursor": progress } as CSSProperties} />
       <div className="cutboard__frame">
         <span className="cutboard__mark" />
         <span className="cutboard__time">{timecode(progress)}</span>

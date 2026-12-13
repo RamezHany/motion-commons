@@ -200,7 +200,7 @@ function CompartmentPin() {
 
                 <div className="bays__meter">
                   <div className="bays__meter-bar" aria-hidden="true">
-                    <span style={{ width: `${progress * 100}%` }} />
+                    <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                   </div>
                   <div className="bays__meter-foot">
                     <span>

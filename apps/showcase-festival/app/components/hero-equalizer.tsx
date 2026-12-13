@@ -88,7 +88,7 @@ export function HeroEqualizer() {
                     ))}
                     <span
                       className="equalizer__playhead"
-                      style={{ left: `${progress * 100}%` }}
+                      className="hf-cursor-x" style={{ "--hf-cursor": progress } as CSSProperties}
                     />
                   </div>
                 </div>

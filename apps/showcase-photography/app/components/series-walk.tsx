@@ -114,7 +114,7 @@ export function SeriesWalk() {
               <div className="series__foot shell">
                 <span className="eyebrow">SCROLL TO ADVANCE THE SERIES</span>
                 <div className="series__rail">
-                  <span style={{ width: `${clamp01(progress) * 100}%` }} />
+                  <span style={{ transform: `scaleX(${clamp01(progress)})`, transformOrigin: "left" }} />
                 </div>
                 <span className="series__percent">
                   {Math.round(clamp01(progress) * 100)}%

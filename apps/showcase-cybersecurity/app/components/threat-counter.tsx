@@ -40,7 +40,7 @@ export function ThreatCounter() {
               </p>
 
               <div className="counter__track" aria-hidden="true">
-                <span style={{ width: `${p * 100}%` }} />
+                <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
               </div>
             </div>
           );

@@ -16,7 +16,7 @@ export function GalleryRail() {
         {String(seen).padStart(2, "0")} / 04
       </span>
       <div className="gallery-rail__track">
-        <span style={{ width: `${Math.min(1, progress) * 100}%` }} />
+        <span style={{ transform: `scaleX(${Math.min(1, progress)})`, transformOrigin: "left" }} />
       </div>
       <span className="eyebrow">LOW TIDE → NIGHT TRANSIT</span>
     </div>

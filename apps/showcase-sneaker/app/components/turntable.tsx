@@ -75,7 +75,7 @@ export function Turntable() {
                 </div>
                 <div className="turntable__view">{VIEW_LABELS[view]}</div>
                 <div className="turntable__rail" aria-hidden="true">
-                  <span style={{ width: `${progress * 100}%` }} />
+                  <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                 </div>
               </div>
             </div>

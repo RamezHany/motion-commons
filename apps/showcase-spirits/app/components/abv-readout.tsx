@@ -59,7 +59,7 @@ export function AbvReadout() {
               <span>{Math.round(p * 100)}%</span>
             </div>
             <div className="abv__track" aria-hidden="true">
-              <span style={{ width: `${p * 100}%` }} />
+              <span style={{ transform: `scaleX(${p})`, transformOrigin: "left" }} />
             </div>
           </div>
         );

@@ -132,7 +132,7 @@ export function HallWalk() {
                 </span>
               </div>
               <div className="walk__rail" aria-hidden="true">
-                <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
+                <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
               </div>
             </div>
           );

@@ -88,7 +88,7 @@ export function TemperCurve() {
                   </div>
                   <span
                     className="temper__cursor"
-                    style={{ left: `${progress * 100}%` }}
+                    className="temper__needle hf-cursor-x" style={{ "--hf-cursor": progress } as CSSProperties}
                     aria-hidden="true"
                   />
                   <span
@@ -113,7 +113,7 @@ export function TemperCurve() {
                 </span>
                 <span className="temper__phase">{phaseFor(progress)}</span>
                 <span className="temper__bar">
-                  <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
+                  <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                 </span>
                 <span className="temper__readout-note">
                   Held between 26 and 28 until the last bar leaves the mould.

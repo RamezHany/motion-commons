@@ -23,7 +23,7 @@ export function BurnStudy() {
         const stretch = 1.08 + Math.sin(p * 19) * 0.07 - p * 0.18;
         const lean = Math.sin(p * 13) * 3.2;
         const size = 0.94 + Math.sin(p * 27) * 0.04 - p * 0.12;
-        const barStyle = { width: `${p * 100}%` } as CSSProperties;
+        const barStyle = { transform: `scaleX(${p})`, transformOrigin: "left" } as CSSProperties;
 
         return (
           <div className="burn__frame">

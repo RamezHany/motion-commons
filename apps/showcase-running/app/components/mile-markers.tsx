@@ -73,7 +73,7 @@ export function MileMarkers() {
 
                   <div className="miles__map">
                     <div className="miles__spine">
-                      <span style={{ height: `${progress * 100}%` }} />
+                      <span style={{ transform: `scaleY(${progress})`, transformOrigin: "top" }} />
                     </div>
 
                     {markers.map((entry, index) => (
@@ -89,7 +89,7 @@ export function MileMarkers() {
 
                     <div
                       className="miles__flag"
-                      style={{ top: `${8 + progress * 68}%` }}
+                      className="hf-cursor-y" style={{ "--hf-cursor": (8 + progress * 68) / 100 } as CSSProperties}
                     >
                       <span />
                     </div>
@@ -149,7 +149,7 @@ export function MileMarkers() {
 
                   <div className="miles__meter">
                     <div className="miles__meter-bar">
-                      <span style={{ width: `${progress * 100}%` }} />
+                      <span style={{ transform: `scaleX(${progress})`, transformOrigin: "left" }} />
                     </div>
                     <div className="miles__meter-foot">
                       <span>
