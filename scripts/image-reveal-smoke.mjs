@@ -177,6 +177,34 @@ async function waitForNoHiddenAboveFold(page, label) {
   return null;
 }
 
+// #615: reveal content must be readable with JavaScript disabled.
+async function checkNoJs(browser, origin, failures) {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 1440, height: 900 },
+  });
+  for (const path of [`${basePath}/`, `${basePath}/docs`]) {
+    const page = await context.newPage();
+    await page.goto(`${origin}${path}`, { waitUntil: "load", timeout: 60000 });
+    const hidden = await page.evaluate(() => {
+      const nodes = document.querySelectorAll(
+        '.hf-reveal[data-state="hidden"], .hf-text--inView[data-state="hidden"] .hf-text__unit, .hf-image[data-state="hidden"] .hf-image__clip',
+      );
+      return [...nodes].filter((node) => {
+        const style = getComputedStyle(node);
+        return (
+          style.opacity !== "1" ||
+          style.visibility === "hidden" ||
+          style.clipPath.startsWith("inset")
+        );
+      }).length;
+    });
+    if (hidden > 0) failures.push(`${path}: ${hidden} hidden nodes without JavaScript`);
+    await page.close();
+  }
+  await context.close();
+}
+
 async function main() {
   if (!existsSync(siteRoot)) {
     console.error(`SITE_ROOT missing: ${siteRoot}`);
@@ -252,6 +280,8 @@ async function main() {
 
       await page.close();
     }
+
+    await checkNoJs(browser, origin, failures);
   } finally {
     await browser.close();
     server.close();

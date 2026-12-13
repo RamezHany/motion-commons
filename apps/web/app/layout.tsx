@@ -19,7 +19,8 @@ const text = Manrope({
 
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // #630: one weight per family keeps font preloads at three or fewer.
+  weight: "500",
   variable: "--font-mono",
   display: "swap",
 });
@@ -115,6 +116,22 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        {/* #615: reveal content must be readable when JavaScript is disabled. */}
+        <noscript>
+          <style>{`
+            .hf-reveal[data-state="hidden"],
+            .hf-reveal[data-state="hidden"] .hf-reveal__clip,
+            .hf-text--inView[data-state="hidden"] .hf-text__unit,
+            .hf-image[data-state="hidden"] .hf-image__clip,
+            .hf-image[data-state="hidden"] .hf-image__inner {
+              opacity: 1 !important;
+              visibility: visible !important;
+              transform: none !important;
+              filter: none !important;
+              clip-path: none !important;
+            }
+          `}</style>
+        </noscript>
       </head>
       <body>
         <SiteHeader />
