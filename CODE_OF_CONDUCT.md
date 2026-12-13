@@ -12,7 +12,7 @@ Examples of unacceptable behaviour include sexualised language or imagery, troll
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported through the GitHub Issues page of this repository. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behaviour must be reported privately to the maintainer at ramzh06@gmail.com (or through GitHub private messaging to @RamezHany). Do not open a public Issue for a conduct complaint. All reports will be reviewed and investigated promptly and fairly.
 
 ## Attribution
 

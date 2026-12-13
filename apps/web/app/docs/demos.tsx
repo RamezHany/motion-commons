@@ -130,7 +130,7 @@ export function RevealDemo() {
               style={{ transform: `scaleX(${Math.max(0.15, scrub)})` }}
             />
           </div>
-          <span className="demo__caption">AFTER · variant=&quot;up&quot; · {scrub.toFixed(2)}</span>
+          <span className="demo__caption">AFTER · variant=&quot;clip&quot; · {scrub.toFixed(2)}</span>
         </div>
       </div>
       <label className="demo-scrubber">
@@ -178,7 +178,7 @@ export function ParallaxDemo() {
   );
 }
 
-const pinCode = `<PinnedSection length="60vh">
+const pinCode = `<PinnedSection length="50vh">
   {(progress) => <Stage progress={progress} />}
 </PinnedSection>`;
 

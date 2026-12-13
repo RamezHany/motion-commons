@@ -133,7 +133,7 @@ export function Track() {
               <dt>Returns</dt>
               <dd>{"{ ref, inView, hasEntered }"}</dd>
               <dt>threshold</dt>
-              <dd>number — defaults to 0.2</dd>
+              <dd>number — defaults to 0</dd>
               <dt>rootMargin</dt>
               <dd>CSS margin — defaults to "0px"</dd>
               <dt>once</dt>
@@ -223,7 +223,7 @@ export function Meter() {
               <dt>once / threshold</dt>
               <dd>booleans and number for the observer</dd>
               <dt>as</dt>
-              <dd>div (default), span, section, article, heading, p, figure, li</dd>
+              <dd>div (default), span, section, article, h1, h2, h3, p, figure, li</dd>
             </dl>
             <CodeBlock
               label="Hero.tsx"
@@ -233,7 +233,7 @@ export function Meter() {
   Built to move
 </Reveal>
 <Reveal variant="clip" delay={120}>
-  <img src="/product.webp" alt="Product" />
+  <img src="/motion-commons/product.webp" alt="Product" />
 </Reveal>`}
             />
             <RevealDemo />
@@ -262,7 +262,7 @@ export function Meter() {
               code={`import { Parallax } from "@motion-commons/motion";
 
 <Parallax distance={220} axis="y">
-  <img src="/texture.webp" alt="" />
+  <img src="/motion-commons/texture.webp" alt="" />
 </Parallax>
 <Parallax distance={120} axis="y" reverse>
   <h2>Opposing layer</h2>
@@ -363,7 +363,7 @@ import { ImageReveal } from "@motion-commons/motion";
 
 {/* Default mode is inView — reveals when the plate enters. */}
 <ImageReveal direction="right">
-  <Image src="/detail.webp" alt="Product detail" fill />
+  <Image src="/motion-commons/detail.webp" alt="Product detail" fill />
 </ImageReveal>`}
             />
             <ImageDemo />
@@ -392,7 +392,7 @@ import { ImageReveal } from "@motion-commons/motion";
               code={`import { VideoScrub } from "@motion-commons/motion";
 
 <VideoScrub
-  src="/walkthrough.mp4"
+  src="/motion-commons/walkthrough.mp4"
   poster="/walkthrough-first-frame.webp"
   start="top"
   end="bottom"
@@ -428,7 +428,7 @@ import { ImageReveal } from "@motion-commons/motion";
 
 const frames = Array.from(
   { length: 180 },
-  (_, i) => \`/frames/orbit-\${String(i).padStart(3, "0")}.webp\`,
+  (_, i) => \`/motion-commons/frames/orbit-\${String(i).padStart(3, "0")}.webp\`,
 );
 
 <FrameSequence frames={frames} alt="Product turning 360 degrees" />`}

@@ -11,7 +11,7 @@ own art locally. No screenshots, stock images, icon sets, fonts or component lib
 were copied from another source, so there is no third-party attribution to make.
 
 Type is self-hosted at build time with `next/font/google`: Space Grotesk (display),
-Inter (text) and IBM Plex Mono (labels and code). The site is a static export and keeps
+Manrope (text) and IBM Plex Mono (labels and code). The site is a static export and keeps
 the `/motion-commons` base path used by GitHub Pages.
 
 ## Commands
