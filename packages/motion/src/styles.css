@@ -13,7 +13,10 @@
 
 .hf-reveal {
   opacity: 1;
-  will-change: opacity, transform;
+}
+
+.hf-reveal[data-state="hidden"] {
+  will-change: opacity, transform, filter;
 }
 
 .hf-reveal[data-state="hidden"] {
@@ -45,6 +48,9 @@
 
 .hf-parallax {
   transform: translate3d(var(--hf-px, 0px), var(--hf-py, 0px), 0);
+}
+
+.hf-parallax[data-animating="true"] {
   will-change: transform;
 }
 
@@ -84,7 +90,17 @@
 
 .hf-text__unit {
   display: inline-block;
+}
+
+.hf-text--inView[data-state="hidden"] .hf-text__unit {
   will-change: opacity, transform, filter;
+}
+
+/* #619: scroll mode drives units with a CSS variable, not per-frame inline transforms. */
+.hf-text--scroll .hf-text__unit {
+  opacity: var(--hf-unit-local, 1);
+  transform: translate3d(0, calc((1 - var(--hf-unit-local, 1)) * 0.7em), 0);
+  filter: blur(calc((1 - var(--hf-unit-local, 1)) * 4px));
 }
 
 .hf-text--inView[data-state="hidden"] .hf-text__unit {
@@ -107,6 +123,7 @@
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
@@ -128,6 +145,11 @@
 
 .hf-image[data-state="hidden"] .hf-image__clip {
   clip-path: var(--hf-clip-hidden, inset(0 0 100% 0));
+}
+
+.hf-image[data-scroll="true"] .hf-image__clip,
+.hf-image[data-scroll="true"] .hf-image__inner {
+  transition: none;
 }
 
 .hf-image[data-state="visible"] .hf-image__clip {
@@ -155,6 +177,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hf-reveal,
+  .hf-parallax,
+  .hf-text__unit {
+    will-change: auto !important;
+  }
+
   /* #610: one shared reset so per-app scroll-behavior overrides cannot win. */
   html {
     scroll-behavior: auto !important;

@@ -69,11 +69,7 @@ export function TextReveal({
     if (mode === "scroll") {
       const startAt = (index / total) * (1 - windowSize);
       const local = clamp((progress - startAt) / windowSize);
-      return {
-        opacity: local,
-        transform: `translate3d(0, ${(1 - local) * 0.7}em, 0)`,
-        filter: `blur(${(1 - local) * 4}px)`,
-      };
+      return { "--hf-unit-local": local } as CSSProperties;
     }
     return {
       transitionDelay: `${index * stagger}ms`,
@@ -111,7 +107,7 @@ export function TextReveal({
     <Tag
       ref={ref}
       className={["hf-text", `hf-text--${mode}`, className].filter(Boolean).join(" ")}
-      data-state={inView ? "visible" : "hidden"}
+      data-state={mode === "scroll" || inView ? "visible" : "hidden"}
       style={style}
     >
       <span aria-hidden="true">{content}</span>

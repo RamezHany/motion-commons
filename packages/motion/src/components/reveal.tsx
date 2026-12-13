@@ -34,12 +34,13 @@ export function Reveal({
   duration = 700,
   once = true,
   threshold = 0,
-  as: Tag = "div",
+  as: asTag = "div",
   className,
   style,
 }: RevealProps) {
   const { ref, inView } = useInView<HTMLElement>({ threshold, once });
   const reduced = useReducedMotion();
+  const Tag = variant === "clip" ? "div" : asTag;
   const classes = ["hf-reveal", variant === "clip" && "hf-reveal--clip", className]
     .filter(Boolean)
     .join(" ");
@@ -57,7 +58,7 @@ export function Reveal({
         treats a fully clipped target as non-intersecting). Apply clip on an inner
         shell for the clip variant only.
       */}
-      {variant === "clip" ? <span className="hf-reveal__clip">{children}</span> : children}
+      {variant === "clip" ? <div className="hf-reveal__clip">{children}</div> : children}
     </Tag>
   );
 }

@@ -12,7 +12,8 @@ export interface InViewOptions {
   /**
    * Force visible after this many ms so clip-path / observer deadlocks
    * and late hydration cannot leave content hidden forever. Defaults to 1200.
-   * Set 0 to disable.
+   * Set 0 to disable. Only used for once:true and only when the element is
+   * actually on screen (#611).
    */
   safetyTimeoutMs?: number;
 }
@@ -55,6 +56,10 @@ export function useInView<T extends Element = HTMLElement>(
   const [element, setElement] = useState<T | null>(null);
   const [inView, setInView] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
+  // #619: inline threshold arrays must not rebuild the observer each render.
+  const thresholdKey = Array.isArray(threshold)
+    ? threshold.join(",")
+    : String(threshold);
 
   useEffect(() => {
     if (!element) return;
@@ -63,12 +68,18 @@ export function useInView<T extends Element = HTMLElement>(
     let observer: IntersectionObserver | undefined;
     let safetyTimer: ReturnType<typeof setTimeout> | undefined;
     let listening = false;
+    let frame = 0;
+    let ioFired = false;
 
     const stopListening = () => {
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
       if (!listening) return;
       listening = false;
-      window.removeEventListener("scroll", onScrollCheck);
-      window.removeEventListener("resize", onScrollCheck);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
 
     const reveal = () => {
@@ -86,10 +97,13 @@ export function useInView<T extends Element = HTMLElement>(
       }
     };
 
-    const onScrollCheck = () => {
-      if (thresholdMet(layoutRatioInViewport(element), threshold)) {
-        reveal();
-      }
+    // #619: one layout read per frame, never synchronously in the scroll handler.
+    const check = () => {
+      frame = 0;
+      if (thresholdMet(layoutRatioInViewport(element), threshold)) reveal();
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(check);
     };
 
     if (typeof IntersectionObserver === "undefined") {
@@ -112,6 +126,12 @@ export function useInView<T extends Element = HTMLElement>(
     observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry) return;
+        // #611: the first record means IO is alive — disarm the safety timer.
+        ioFired = true;
+        if (safetyTimer !== undefined) {
+          clearTimeout(safetyTimer);
+          safetyTimer = undefined;
+        }
         if (entry.isIntersecting) {
           reveal();
         } else if (!once) {
@@ -125,12 +145,13 @@ export function useInView<T extends Element = HTMLElement>(
 
     // Fast programmatic scrolls can skip IO records; re-check on scroll/resize.
     listening = true;
-    window.addEventListener("scroll", onScrollCheck, { passive: true });
-    window.addEventListener("resize", onScrollCheck);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
 
-    // Always arm safety so late hydration / skipped IO cannot strand content.
-    if (safetyTimeoutMs > 0) {
+    // #611: only arm for once:true, and only reveal if still on screen.
+    if (safetyTimeoutMs > 0 && once) {
       safetyTimer = setTimeout(() => {
+        if (ioFired || layoutRatioInViewport(element) <= 0) return;
         reveal();
       }, safetyTimeoutMs);
     }
@@ -141,7 +162,8 @@ export function useInView<T extends Element = HTMLElement>(
       if (safetyTimer !== undefined) clearTimeout(safetyTimer);
       stopListening();
     };
-  }, [element, threshold, rootMargin, once, safetyTimeoutMs]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [element, thresholdKey, rootMargin, once, safetyTimeoutMs]);
 
   return { ref: setElement, inView, hasEntered };
 }
