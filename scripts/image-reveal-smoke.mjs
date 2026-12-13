@@ -67,20 +67,6 @@ function resolveFile(urlPath) {
   return null;
 }
 
-async function loadPlaywright() {
-  const version = process.env.PLAYWRIGHT_VERSION || "1.65.2";
-  try {
-    return await import("playwright");
-  } catch {
-    const { execSync } = await import("node:child_process");
-    execSync(`npm install -D playwright@${version}`, {
-      stdio: "inherit",
-      cwd: new URL("..", import.meta.url).pathname,
-    });
-    return import("playwright");
-  }
-}
-
 async function scrollPage(page, { stepRatio, pauseMs, settleMs }) {
   await page.evaluate(
     async ({ stepRatio, pauseMs, settleMs }) => {
@@ -228,7 +214,8 @@ async function main() {
   const { port } = server.address();
   const origin = `http://127.0.0.1:${port}`;
 
-  const { chromium } = await loadPlaywright();
+  // Playwright is an exact devDependency; CI never mutates the repo here.
+  const { chromium } = await import("playwright");
   const browser = await chromium.launch({ headless: true });
   const failures = [];
 

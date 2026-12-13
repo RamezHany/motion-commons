@@ -1,40 +1,84 @@
+/**
+ * Behavioral DOM contract for reveal primitives (#612).
+ * Replaces the old source-regex assertions: these tests render the built
+ * package and assert the resulting DOM instead of reading source text.
+ */
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { Window } from "happy-dom";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const win = new Window({ url: "http://localhost/" });
+globalThis.window = win;
+globalThis.document = win.document;
+Object.defineProperty(globalThis, "navigator", {
+  value: win.navigator,
+  configurable: true,
+});
+globalThis.HTMLElement = win.HTMLElement;
+globalThis.Element = win.Element;
+globalThis.Node = win.Node;
+globalThis.getComputedStyle = win.getComputedStyle.bind(win);
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+win.matchMedia = () => ({
+  matches: false,
+  addEventListener() {},
+  removeEventListener() {},
+  addListener() {},
+  removeListener() {},
+});
+globalThis.IntersectionObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
+
+const React = await import("react");
+const { createRoot } = await import("react-dom/client");
+const { ImageReveal, Reveal } = await import("../dist/index.js");
+
+function render(element) {
+  const host = document.createElement("div");
+  document.body.appendChild(host);
+  const root = createRoot(host);
+  React.act(() => root.render(element));
+  return { host, root };
+}
 
 test("ImageReveal keeps clip-path off the observed outer shell", () => {
-  const src = readFileSync(join(root, "src/components/image-reveal.tsx"), "utf8");
-  const css = readFileSync(join(root, "src/styles.css"), "utf8");
-
-  assert.match(src, /hf-image__clip/);
-  assert.doesNotMatch(
-    src,
-    /clipPath:\s*scrollMode\s*\?\s*clipInset/,
-    "outer shell must not own the inView clip-path",
+  const { host } = render(
+    React.createElement(ImageReveal, { direction: "up" }, React.createElement("span", null, "art")),
   );
-  assert.match(css, /\.hf-image\[data-state="hidden"\]\s+\.hf-image__clip/);
-  assert.doesNotMatch(
-    css,
-    /^\.hf-image\[data-state="hidden"\]\s*\{[^}]*clip-path/m,
-  );
+  const outer = host.querySelector(".hf-image");
+  const clip = host.querySelector(".hf-image__clip");
+  assert.ok(outer);
+  assert.ok(clip);
+  assert.equal(outer.style.clipPath, "", "outer shell must not own the clip");
+  assert.equal(clip.style.clipPath, "", "inView mode must not write an inline clip");
 });
 
-test("Reveal clip variant clips an inner shell, not the observed node", () => {
-  const src = readFileSync(join(root, "src/components/reveal.tsx"), "utf8");
-  const css = readFileSync(join(root, "src/styles.css"), "utf8");
-
-  assert.match(src, /hf-reveal__clip/);
-  assert.match(css, /\.hf-reveal--clip\[data-state="hidden"\]\s+\.hf-reveal__clip/);
+test("ImageReveal scroll mode clips the inner shell only", () => {
+  const { host } = render(
+    React.createElement(
+      ImageReveal,
+      { mode: "scroll", direction: "up" },
+      React.createElement("span", null, "art"),
+    ),
+  );
+  const outer = host.querySelector(".hf-image");
+  const clip = host.querySelector(".hf-image__clip");
+  assert.equal(outer.style.clipPath, "");
+  assert.match(clip.style.clipPath, /^inset\(/);
+  assert.equal(outer.getAttribute("data-scroll"), "true");
 });
 
-test("useInView documents immediate layout check and safety timeout", () => {
-  const src = readFileSync(join(root, "src/hooks/use-in-view.ts"), "utf8");
-  assert.match(src, /safetyTimeoutMs/);
-  assert.match(src, /layoutRatioInViewport/);
-  assert.match(src, /1200/);
-  assert.match(src, /addEventListener\("scroll"/);
+test("Reveal clip variant uses a clip shell on the inner element", () => {
+  const { host } = render(
+    React.createElement(Reveal, { variant: "clip", threshold: 0.5 }, "copy"),
+  );
+  const outer = host.querySelector(".hf-reveal");
+  const clip = host.querySelector(".hf-reveal__clip");
+  assert.ok(outer?.classList.contains("hf-reveal--clip"));
+  assert.ok(clip);
+  assert.equal(clip.tagName, "DIV");
+  assert.equal(outer.style.clipPath, "");
 });

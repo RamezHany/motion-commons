@@ -19,3 +19,7 @@ the `/motion-commons` base path used by GitHub Pages.
 - `npm run dev -w @motion-commons/web`
 - `npm run typecheck -w @motion-commons/web`
 - `npm run build -w @motion-commons/web`
+
+## GitHub Pages headers and CSP
+
+GitHub Pages serves static files from the repository and does not allow custom response headers from repo content. Response-header CSP therefore cannot be applied here. If a CSP is needed, add a `<meta http-equiv="Content-Security-Policy">` in `app/layout.tsx` that allows inline styles for `next/font` and the static-export hydration payload, for example `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:`. Treat this as best-effort: a Pages-hosted site cannot enforce header-level CSP.

@@ -50,7 +50,7 @@ Anything borrowed from someone else, including a technique, component, asset, or
 ## Workflow
 
 - Work in small pull requests, one concern per pull request.
-- Branch from `main`, open a PR with `Closes #<n>` in the body when it fixes an issue, and merge when CI passes.
+- Branch from `main`, open a PR with `Closes #<n>` in the body when it fixes an issue, and wait for the `verify` check in `.github/workflows/ci.yml` plus a review before merging. CI does not grant merge permission by itself.
 - GitHub Pages deploys from `main` through `.github/workflows/deploy-pages.yml`.
 - Do not create git tags or GitHub releases.
 
