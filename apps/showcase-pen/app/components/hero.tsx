@@ -6,7 +6,7 @@ import { HeroPen } from "./drawings";
 export function Hero() {
   return (
     <PinnedSection className="hero" stageClassName="hero__stage" length="55vh">
-      {(progress) => (
+      {(progress, reduced) => (
         <div className="hero__inner">
           <div className="hero__top">
             <span className="mark">
@@ -47,7 +47,7 @@ export function Hero() {
             </div>
 
             <div className="hero__art">
-              <HeroPen progress={progress} />
+              <HeroPen progress={reduced ? 1 : progress} />
             </div>
           </div>
 

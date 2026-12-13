@@ -42,7 +42,7 @@ export function Chapters() {
         start="top"
         end="bottom"
       >
-        {(progress) => {
+        {(progress, reduced) => {
           const p = Math.min(1, Math.max(0, progress));
           const active = Math.min(
             CHAPTERS.length - 1,
@@ -69,10 +69,10 @@ export function Chapters() {
                       <div
                         className={`art-layer${on ? " is-on" : ""}`}
                         key={chapter.id}
-                        aria-hidden={!on}
+                        aria-hidden={!(reduced || on)}
                         style={{
-                          opacity: on ? 1 : 0,
-                          visibility: on ? "visible" : "hidden",
+                          opacity: reduced || on ? 1 : 0,
+                          visibility: reduced || on ? "visible" : "hidden",
                         }}
                       >
                         <Art />
@@ -103,11 +103,11 @@ export function Chapters() {
                           className="copy-layer"
                           key={chapter.id}
                           style={{
-                            opacity: on ? 1 : 0,
-                            visibility: on ? "visible" : "hidden",
-                            pointerEvents: on ? "auto" : "none",
+                            opacity: reduced || on ? 1 : 0,
+                            visibility: reduced || on ? "visible" : "hidden",
+                            pointerEvents: reduced || on ? "auto" : "none",
                           }}
-                          aria-hidden={!on}
+                          aria-hidden={!(reduced || on)}
                         >
                           <h2>{chapter.title}</h2>
                           <p>{chapter.copy}</p>

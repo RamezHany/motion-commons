@@ -41,9 +41,10 @@ export function PottingChapter() {
         stageClassName="potting__stage"
         length="145vh"
       >
-        {(progress) => {
-          const placed = stems.filter((stem) => progress > stem.at).length;
-          const pot = between(progress, 0.01, 0.12);
+        {(progress, reduced) => {
+          const p = reduced ? 1 : progress;
+          const placed = stems.filter((stem) => p > stem.at).length;
+          const pot = between(p, 0.01, 0.12);
 
           return (
             <div className="potting__grid">
@@ -67,7 +68,7 @@ export function PottingChapter() {
                 </p>
                 <ol className="potting__ledger">
                   {stems.map((stem) => {
-                    const active = progress > stem.at;
+                    const active = p > stem.at;
                     return (
                       <li className={active ? "is-active" : undefined} key={stem.name}>
                         <span>{stem.name}</span>
@@ -83,7 +84,7 @@ export function PottingChapter() {
                 <span className="potting__rule potting__rule--h" />
                 <span className="potting__axis">N ↑ / DISPLAY BENCH</span>
                 {stems.map((stem) => {
-                  const lift = easeOut(between(progress, stem.at, stem.at + 0.17));
+                  const lift = reduced ? 1 : easeOut(between(p, stem.at, stem.at + 0.17));
                   const style = {
                     "--tilt": `${stem.tilt}deg`,
                     "--counter": `${-stem.tilt}deg`,
@@ -110,7 +111,7 @@ export function PottingChapter() {
                   <small>0 — 30 CM / POT DEPTH</small>
                 </div>
                 <span className="potting__progress">
-                  <span style={{ width: `${(progress * 100).toFixed(2)}%` }} />
+                  <span style={{ width: `${(p * 100).toFixed(2)}%` }} />
                 </span>
               </div>
 

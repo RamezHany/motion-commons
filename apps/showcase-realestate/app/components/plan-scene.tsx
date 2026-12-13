@@ -40,8 +40,8 @@ function phase(progress: number, start: number, end: number) {
 export function PlanScene() {
   return (
     <PinnedSection className="drawing" stageClassName="drawing__stage" length="135vh">
-      {(progress) => {
-        const p = clamp(progress);
+      {(progress, reduced) => {
+        const p = clamp(reduced ? 1 : progress);
         /* First sheet starts visible — never an empty frame at pin entry. */
         const site = Math.max(0.42, phase(p, 0, 0.34));
         const section = phase(p, 0.3, 0.68);
@@ -96,16 +96,21 @@ export function PlanScene() {
             </div>
 
             <div className="drawing__bottom">
-              <div
-                className="drawing__note"
-                key={active}
-                style={{
-                  opacity: copyOpacity,
-                }}
-              >
-                <span className="eyebrow">{chapter.note}</span>
-                <p>{chapter.copy}</p>
-              </div>
+              {reduced ? (
+                <div className="drawing__note">
+                  {chapters.map((item) => (
+                    <div key={item.label}>
+                      <span className="eyebrow">{item.note}</span>
+                      <p>{item.copy}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="drawing__note" key={active} style={{ opacity: copyOpacity }}>
+                  <span className="eyebrow">{chapter.note}</span>
+                  <p>{chapter.copy}</p>
+                </div>
+              )}
               <div className="drawing__chapters">
                 {chapters.map((item, index) => (
                   <span

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { clamp } from "../lib/math.js";
+import { useReducedMotion } from "./use-reduced-motion.js";
 
 /** Point on the target element used as a scroll progress anchor. */
 export type ScrollAnchor = "enter" | "center" | "exit" | "top" | "bottom";
@@ -13,6 +14,8 @@ export interface ScrollProgressOptions {
   end?: ScrollAnchor;
   /** Skip scroll tracking. Defaults to false. */
   disabled?: boolean;
+  /** Progress reported when reduced motion is active. Defaults to 1 (final pose). */
+  finalProgress?: number;
 }
 
 function anchorLine(anchor: ScrollAnchor, rect: DOMRect, viewportHeight: number): number {
@@ -44,13 +47,24 @@ function measure(element: HTMLElement, start: ScrollAnchor, end: ScrollAnchor): 
 /** Tracks an element's travel through the viewport, from 0 to 1. Safe during SSR. */
 export function useScrollProgress<T extends HTMLElement = HTMLDivElement>(
   options: ScrollProgressOptions = {},
-): { ref: (node: T | null) => void; progress: number } {
-  const { start = "enter", end = "exit", disabled = false } = options;
+): { ref: (node: T | null) => void; progress: number; reduced: boolean } {
+  const {
+    start = "enter",
+    end = "exit",
+    disabled = false,
+    finalProgress = 1,
+  } = options;
+  const reduced = useReducedMotion();
   const [element, setElement] = useState<T | null>(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (!element || disabled) return;
+    // #610: under reduced motion the pin collapses to a static section. Stop
+    // listening and report the final pose so no stage stays hidden at 0.
+    if (!element || disabled || reduced) {
+      setProgress(reduced ? clamp(finalProgress) : 0);
+      return;
+    }
 
     let frame = 0;
     let last = Number.NaN;
@@ -79,7 +93,7 @@ export function useScrollProgress<T extends HTMLElement = HTMLDivElement>(
       observer?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [element, start, end, disabled]);
+  }, [element, start, end, disabled, reduced, finalProgress]);
 
-  return { ref: setElement, progress };
+  return { ref: setElement, progress, reduced };
 }

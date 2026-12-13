@@ -14,11 +14,11 @@ export function TerrainPin() {
         className="traverse__pin"
         stageClassName="traverse__stage"
       >
-        {(progress) => {
-          const p = Math.min(1, Math.max(0, progress));
+        {(progress, reduced) => {
+          const p = reduced ? 1 : Math.min(1, Math.max(0, progress));
           const km = (p * 12).toFixed(1);
           const stageIndex = Math.min(STAGES.length - 1, Math.floor(p * STAGES.length));
-          const stage = STAGES[stageIndex];
+          const stage = reduced ? "TRAILHEAD" : STAGES[stageIndex];
           const copy =
             stage === "TRAILHEAD"
               ? "Gate, gravel, and the first switchback. The pack is closed; the poles are still clipped."
@@ -46,8 +46,18 @@ export function TerrainPin() {
                   <span className="traverse__marker-label">YOU ARE HERE</span>
                 </span>
                 <div className="traverse__legend" key={stage}>
-                  <span className="traverse__stage-name">{stage}</span>
-                  <p>{copy}</p>
+                  {reduced ? (
+                    <>
+                      <div><span className="traverse__stage-name">TRAILHEAD</span><p>Gate, gravel, and the first switchback. The pack is closed; the poles are still clipped.</p></div>
+                      <div><span className="traverse__stage-name">RIDGE</span><p>Wind on the spine. Poles planted, mid-layer on, the far valley flattened under cloud.</p></div>
+                      <div><span className="traverse__stage-name">CAMP</span><p>Pitch before dark. Tent up, stove lit, twelve pieces accounted for on the groundsheet.</p></div>
+                    </>
+                  ) : (
+                    <>
+                      <span className="traverse__stage-name">{stage}</span>
+                      <p>{copy}</p>
+                    </>
+                  )}
                 </div>
               </div>
 

@@ -63,7 +63,7 @@ export function Worlds() {
                         : index === active + 1 && local > 0.82
                           ? (local - 0.82) / 0.18
                           : 0;
-                  const showCopy = isActive && local < 0.88;
+                  const showCopy = isActive && (active === worlds.length - 1 || local < 0.88);
 
                   return (
                     <article

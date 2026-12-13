@@ -41,7 +41,7 @@ export function Chamber() {
         const current = LAYERS[active] ?? LAYERS[0];
         const percent = String(Math.round(p * 100)).padStart(3, "0");
         /* Hold the outgoing line at 0 until the next chapter is ready. */
-        const detailOpacity = local < 0.1 ? local / 0.1 : local > 0.9 ? (1 - local) / 0.1 : 1;
+        const detailOpacity = local < 0.1 ? local / 0.1 : local > 0.9 && active < LAYERS.length - 1 ? (1 - local) / 0.1 : 1;
 
         return (
           <div className="chamber__inner">
