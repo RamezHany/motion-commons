@@ -20,6 +20,10 @@ export function SpecimenScrub() {
       {(progress) => {
         const p = clamp(progress);
         const eased = easeOutCubic(p);
+        const activeWeight = Math.min(
+          WEIGHTS.length - 1,
+          Math.floor(eased * WEIGHTS.length)
+        );
         /* Hero numeral — readable from entry, not a dim empty-panel ghost. */
         const columns = Math.max(4, Math.round(lerp(4, MAX_COLUMNS, p)));
         const liveCell = Math.min(columns - 1, Math.floor(p * columns));
