@@ -15,7 +15,7 @@
     "check:version": "node scripts/check-version.mjs"
   },
   "devDependencies": {
-    "playwright": "1.65.2"
+    "playwright": "1.66.0"
   },
   "engines": {
     "node": ">=20.9.0"
